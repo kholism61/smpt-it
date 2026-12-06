@@ -1,0 +1,15 @@
+export type InfoCategory = 'PPDB' | 'Program' | 'Prestasi' | 'Ekskul' | 'Profil' | 'Kontak';
+
+export interface SearchableItem {
+  readonly label: string;
+  readonly target: string;
+  readonly tag: InfoCategory;
+}
+
+export interface PpdbRegistrationData {
+  readonly nama: string;
+  readonly asalSekolah: string;
+  readonly gelombang: string;
+  readonly whatsapp: string;
+  readonly alamat: string;
+}

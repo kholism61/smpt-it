@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" width="540" height="340">
+  <!-- Transparent background: only the 4 students standing cleanly -->
+  <!-- Student 1: Boy SMP Blue-White -->
+  <g transform="translate(30, 82)">
+    <rect x="14" y="88" width="66" height="170" rx="18" fill="#ffffff" stroke="#dbe7e1" stroke-width="1.5"/>
+    <rect x="14" y="146" width="66" height="112" fill="#1e3a8a"/>
+    <polygon points="37,88 57,88 47,128" fill="#1e3a8a"/>
+    <circle cx="47" cy="54" r="28" fill="#f4c7a1"/>
+    <path d="M19 48 C19 23, 75 23, 75 48 C65 33, 29 33, 19 48Z" fill="#1f2937"/>
+    <circle cx="38" cy="54" r="2.8" fill="#1f2937"/>
+    <circle cx="56" cy="54" r="2.8" fill="#1f2937"/>
+    <path d="M39 64 Q47 71 55 64" stroke="#991b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Student 2: Girl Hijab Pramuka -->
+  <g transform="translate(148, 72)">
+    <rect x="14" y="92" width="68" height="176" rx="18" fill="#b08968" stroke="#8d6b4f" stroke-width="1.5"/>
+    <polygon points="34,92 62,92 48,132" fill="#dc2626"/>
+    <polygon points="38,92 58,92 48,120" fill="#ffffff"/>
+    <circle cx="48" cy="56" r="30" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="48" cy="58" r="23" fill="#f5cca8"/>
+    <circle cx="40" cy="57" r="2.8" fill="#1f2937"/>
+    <circle cx="56" cy="57" r="2.8" fill="#1f2937"/>
+    <path d="M40 66 Q48 73 56 66" stroke="#991b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Student 3: Girl Hijab SMP -->
+  <g transform="translate(268, 66)">
+    <rect x="14" y="96" width="70" height="178" rx="18" fill="#ffffff" stroke="#dbe7e1" stroke-width="1.5"/>
+    <rect x="14" y="152" width="70" height="122" fill="#1e3a8a"/>
+    <path d="M15 56 C15 20, 83 20, 83 56 L81 112 L17 112 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="49" cy="58" r="23" fill="#f4c7a1"/>
+    <circle cx="41" cy="57" r="2.8" fill="#1f2937"/>
+    <circle cx="57" cy="57" r="2.8" fill="#1f2937"/>
+    <path d="M41 67 Q49 74 57 67" stroke="#991b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Student 4: Boy Pramuka -->
+  <g transform="translate(388, 86)">
+    <rect x="14" y="88" width="66" height="166" rx="18" fill="#b08968" stroke="#8d6b4f" stroke-width="1.5"/>
+    <rect x="14" y="144" width="66" height="110" fill="#5c3d28"/>
+    <polygon points="33,88 61,88 47,128" fill="#dc2626"/>
+    <polygon points="37,88 57,88 47,117" fill="#ffffff"/>
+    <circle cx="47" cy="54" r="27" fill="#f4c7a1"/>
+    <ellipse cx="47" cy="34" rx="31" ry="8" fill="#5c3d28"/>
+    <rect x="29" y="20" width="36" height="14" rx="6" fill="#7c5236"/>
+    <circle cx="38" cy="54" r="2.8" fill="#1f2937"/>
+    <circle cx="56" cy="54" r="2.8" fill="#1f2937"/>
+    <path d="M39 64 Q47 71 55 64" stroke="#991b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
