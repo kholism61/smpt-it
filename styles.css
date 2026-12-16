@@ -1302,6 +1302,11 @@ button {
 }
 
 .social-list a > span { display: inline-flex; width: 18px; }
+.social-icon { width: 18px; height: 18px; align-items: center; justify-content: center; flex: 0 0 18px; }
+.social-icon svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.social-icon-youtube svg { fill: currentColor; stroke: none; }
+.social-icon-youtube svg path { fill: var(--emerald-900); }
+.social-icon-tiktok svg { stroke-width: 2.3; }
 
 .footer-col a:hover {
   color: var(--gold-400);
