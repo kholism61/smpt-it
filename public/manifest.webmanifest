@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "SMP Islam Attaufiq",
+  "short_name": "Attaufiq",
+  "description": "Website resmi SMP Islam Attaufiq",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf5f1",
+  "theme_color": "#075547",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

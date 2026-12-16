@@ -2892,8 +2892,10 @@ button {
 .org-students strong { margin: 0; padding: 0; width: 100%; background: transparent; color: #173c34; font-size: 0.86rem; }
 .org-support-team { width: 100%; margin-top: 8px; padding-top: 16px; border-top: 1px dashed #94b2a5; }
 .org-support-team h3 { margin: 0 0 8px; color: var(--emerald-900); font-size: 0.92rem; }
-.org-extra-row { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 0; }
+.org-extra-row { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 18px; }
+.org-extra-row::before { position: absolute; top: 8px; left: 8%; right: 8%; border-top: 2px solid #273a34; content: ""; }
 .org-extra { min-height: 112px; }
+.org-extra::before { position: absolute; bottom: 100%; left: 50%; height: 10px; border-left: 2px solid #273a34; content: ""; }
 .org-extra strong { background: #4c675d; }
 .org-extra:last-child { grid-column: span 2; }
 .org-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 16px; color: var(--text-muted); font-size: 0.72rem; font-weight: 700; }
@@ -2914,6 +2916,7 @@ button {
   .org-head-row { padding-top: 0; }
   .org-principal, .org-committee { grid-column: auto; grid-row: auto; }
   .org-row::before, .org-row::after { display: none; }
+  .org-extra-row::before { display: none; }
   .org-row .org-node::before {
     position: absolute;
     z-index: 0;

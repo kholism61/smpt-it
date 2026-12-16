@@ -1,11 +1,10 @@
-import { SCHOOL_WHATSAPP_NUMBER, SEARCHABLE_ITEMS } from './data.js';
+import { SEARCHABLE_ITEMS } from './data.js';
 import { initInformasiPage } from './informasi.js';
 import { initKegiatanPage } from './kegiatan.js';
 import { initPpdbPage } from './ppdb.js';
 import { initPrestasiPage } from './prestasi.js';
 import { initProfilPage } from './profil.js';
 import { initProgramPage } from './program.js';
-import type { PpdbRegistrationData } from './types.js';
 
 /** Initialize navbar dropdowns, mobile menu toggle, and active link state. */
 function initNavbar(): void {
@@ -51,60 +50,17 @@ function initNavbar(): void {
   });
 }
 
-/** Extract typed PPDB registration values from the submitted form. */
-function parseRegistrationForm(form: HTMLFormElement): PpdbRegistrationData {
-  const formData = new FormData(form);
-  return {
-    nama: String(formData.get('nama') ?? '').trim(),
-    asalSekolah: String(formData.get('asalSekolah') ?? '').trim(),
-    gelombang: String(formData.get('gelombang') ?? '').trim(),
-    whatsapp: String(formData.get('whatsapp') ?? '').trim(),
-    alamat: String(formData.get('alamat') ?? '').trim(),
-    nisn: String(formData.get('nisn') ?? '').trim(),
-    tempatTanggalLahir: String(formData.get('tempatTanggalLahir') ?? '').trim(),
-    jenisKelamin: String(formData.get('jenisKelamin') ?? '').trim(),
-    orangTua: String(formData.get('orangTua') ?? '').trim(),
-  };
-}
-
-/** Initialize the PPDB Online registration modal and WhatsApp handoff. */
+/** Send every PPDB registration button to the published registration URL. */
 function initPpdbModal(): void {
-  const ppdbModal = document.getElementById('ppdbModal');
-  const ppdbForm = document.getElementById('ppdbForm') as HTMLFormElement | null;
-  const ppdbSuccess = document.getElementById('ppdbSuccess');
-  const ppdbSuccessSummary = document.getElementById('ppdbSuccessSummary');
-  const waConfirmLink = document.getElementById('waConfirmLink') as HTMLAnchorElement | null;
-
-  if (!ppdbModal || !ppdbForm || !ppdbSuccess || !ppdbSuccessSummary || !waConfirmLink) {
-    return;
-  }
-
-  const openModal = (): void => {
-    ppdbForm.hidden = false;
-    ppdbSuccess.hidden = true;
-    ppdbModal.hidden = false;
+  const openRegistrationLink = (): void => {
+    window.open('https://bit.ly/PPDBAttaufiq27', '_blank', 'noopener,noreferrer');
   };
 
   document.querySelectorAll<HTMLElement>('[data-open-ppdb]').forEach((trigger) => {
-    trigger.addEventListener('click', openModal);
+    trigger.addEventListener('click', openRegistrationLink);
   });
 
-  document.getElementById('qrBox')?.addEventListener('click', openModal);
-
-  ppdbForm.addEventListener('submit', (event: SubmitEvent) => {
-    event.preventDefault();
-    const data = parseRegistrationForm(ppdbForm);
-
-    ppdbSuccessSummary.textContent = `Terima kasih, ${data.nama} (${data.asalSekolah}) telah mengirim pendaftaran awal untuk ${data.gelombang}. Panitia akan menghubungi nomor ${data.whatsapp}.`;
-    const waText = encodeURIComponent(
-      `Assalamu'alaikum Panitia PPDB SMP Islam Attaufiq, saya ingin mengonfirmasi pendaftaran awal:\nNama: ${data.nama}\nNISN: ${data.nisn}\nTempat/tanggal lahir: ${data.tempatTanggalLahir}\nJenis kelamin: ${data.jenisKelamin}\nNama orang tua/wali: ${data.orangTua}\nAsal Sekolah: ${data.asalSekolah}\nGelombang: ${data.gelombang}\nNo. WA: ${data.whatsapp}\nAlamat: ${data.alamat}`
-    );
-    waConfirmLink.href = `https://wa.me/${SCHOOL_WHATSAPP_NUMBER}?text=${waText}`;
-
-    ppdbForm.hidden = true;
-    ppdbSuccess.hidden = false;
-    ppdbForm.reset();
-  });
+  document.getElementById('qrBox')?.addEventListener('click', openRegistrationLink);
 }
 
 /** Initialize the quick search modal for jumping to dashboard sections. */
@@ -305,6 +261,11 @@ function initMobileBottomNav(): void {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      void navigator.serviceWorker.register('/sw.js');
+    });
+  }
   initNavbar();
   initPpdbModal();
   initSearchModal();
