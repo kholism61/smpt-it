@@ -169,12 +169,11 @@ button {
 
 .brand-logo-pair img {
   display: block;
-  width: 37px;
-  height: 37px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }
 
-.brand-logo-pair .foundation-logo { width: 39px; height: 39px; }
 .footer-brand .brand-logo-pair img { width: 44px; height: 44px; }
 
 .brand-emblem svg {
@@ -3324,8 +3323,7 @@ button {
     height: 48px;
   }
 
-  .nav-brand-pill .brand-logo-pair img { width: 33px; height: 33px; }
-  .nav-brand-pill .brand-logo-pair .foundation-logo { width: 35px; height: 35px; }
+  .nav-brand-pill .brand-logo-pair img { width: 34px; height: 34px; }
 
   .btn-icon-search {
     background: var(--emerald-50);
