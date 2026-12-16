@@ -2824,6 +2824,16 @@ button {
   gap: 14px;
 }
 
+.school-photo-gallery .gallery-category-title {
+  margin: 22px 0 0;
+  color: var(--emerald-900);
+  font-size: 0.95rem;
+}
+
+.school-photo-gallery .gallery-category-description {
+  margin: 6px 0 0;
+}
+
 .school-photo-gallery .galeri-mini-card img {
   height: 145px;
 }
