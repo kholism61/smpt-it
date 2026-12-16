@@ -1091,6 +1091,28 @@ button {
   margin-bottom: 14px;
 }
 
+.about-history-more {
+  margin: 10px 0 14px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.about-history-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--emerald-800);
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+
+.about-history-more summary::-webkit-details-marker { display: none; }
+.about-history-more summary::after { content: "＋"; font-size: 1rem; color: var(--gold-600); }
+.about-history-more[open] summary::after { content: "−"; }
+.about-history-more p { margin: 8px 0 0; }
+
 .pillar-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
