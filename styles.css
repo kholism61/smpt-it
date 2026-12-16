@@ -3140,9 +3140,8 @@ button {
     display: block;
     top: 0;
     right: 0;
-    bottom: auto;
+    bottom: 0;
     width: 58%;
-    height: 285px;
     opacity: 1;
     overflow: hidden;
   }
@@ -3157,8 +3156,18 @@ button {
     inset: 0;
     background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(4, 46, 39, 0.08)), url('assets/school-building.jpg');
     background-size: cover;
-    background-position: center 42%;
+    background-position: 58% center;
     clip-path: polygon(18% 0, 100% 0, 100% 100%, 48% 100%);
+  }
+
+  .hero-right-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 48% 100%);
+    filter: drop-shadow(2px 0 0 #f3cc44);
+    pointer-events: none;
   }
 
   .hero-grid {
