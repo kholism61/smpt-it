@@ -71,17 +71,20 @@ export function initProfilPage(): void {
   const detailTitle = document.getElementById('profilDetailTitle');
   const detailSubtitle = document.getElementById('profilDetailSubtitle');
   const detailList = document.getElementById('profilDetailList');
+  const organizationChart = document.getElementById('struktur-bagan');
   if (!sidebarItems.length || !detailTitle || !detailSubtitle || !detailList) return;
   const selectTab = (tabId: ProfilTabId): void => {
     const detail = PROFIL_TAB_DETAILS[tabId]; if (!detail) return;
     sidebarItems.forEach((btn) => btn.classList.toggle('active', btn.dataset.profilTab === tabId));
     detailTitle.textContent = detail.title; detailSubtitle.textContent = detail.subtitle;
     detailList.innerHTML = detail.points.map((point) => `<li><span class="check-dot">✓</span><span>${point}</span></li>`).join('');
+    if (organizationChart) organizationChart.hidden = tabId !== 'struktur';
   };
   sidebarItems.forEach((btn) => btn.addEventListener('click', () => {
     const tabId = btn.dataset.profilTab as ProfilTabId | undefined; if (!tabId) return;
     selectTab(tabId);
-    if (btn.classList.contains('info-mini-card')) document.getElementById('profilDetailCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (tabId === 'struktur') organizationChart?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else if (btn.classList.contains('info-mini-card')) document.getElementById('profilDetailCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }));
   document.getElementById('openVideoProfilBtn')?.addEventListener('click', () => { const modal = document.getElementById('videoModal'); if (modal) modal.hidden = false; });
   document.querySelectorAll<HTMLElement>('[data-close-video]').forEach((el) => el.addEventListener('click', () => { const modal = document.getElementById('videoModal'); if (modal) modal.hidden = true; }));
