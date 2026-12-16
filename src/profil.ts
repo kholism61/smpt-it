@@ -60,9 +60,10 @@ const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
     'Ditetapkan 8 Desember 2021 di Jakarta dan berlaku sampai 31 Desember 2026. Visitasi ulang BAN-PDM pada 23–24 September 2026 memperoleh hasil Akreditasi B (Baik).',
     'NPSN 20270061 | NSS 202020203512 | Status sekolah swasta.',
   ] },
-  galeri: { id: 'galeri', title: 'Galeri Sekolah', subtitle: 'Foto dokumentasi yang disertakan dalam naskah sekolah.', points: [
-    'Galeri di atas menampilkan gedung dan lingkungan sekolah serta pembiasaan harian: shalat berjamaah, tadarus Al-Qur’an, dan kajian keislaman.',
-    'Dokumentasi ekstrakurikuler, rapat, kegiatan belajar, MPLS, upacara, outing class, Isra Mi’raj, dan Pesantren Kilat tersedia pada halaman Kegiatan.',
+  galeri: { id: 'galeri', title: 'Galeri Sekolah', subtitle: 'Album foto kegiatan sekolah sesuai naskah: ekstrakurikuler Pramuka dan pembiasaan harian.', points: [
+    'Album ekstrakurikuler menampilkan latihan rutin Pramuka, prestasi regu, kegiatan api unggun, dan kebersamaan peserta didik bersama pembina.',
+    'Album pembiasaan harian memuat salat Dhuha dan Dzuhur berjemaah, tadarus Al-Qur’an, serta kegiatan kajian keislaman peserta didik.',
+    'Foto kegiatan sekolah lainnya—seperti rapat, KBM, MPLS, upacara, outing class, Isra Mi’raj, dan Pesantren Kilat—tersedia pada halaman Kegiatan.',
   ] },
   dokumen: { id: 'dokumen', title: 'Dokumen & Persyaratan PPDB', subtitle: 'Berkas penerimaan peserta didik baru.', points: [
     'Lulusan SD/sederajat; formulir pendaftaran; fotokopi Kartu Keluarga dan Akte Kelahiran.',
