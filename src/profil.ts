@@ -18,11 +18,11 @@ const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
     'Target 2028: seluruh peserta didik mengikuti kegiatan keagamaan dan menerapkan budaya salam, sapa, senyum, sopan, santun; 75% peserta didik beragama Islam hafal Juz 30.',
     'Target lain: tim Pramuka, Rohis, dan Futsal juara tingkat kecamatan; 50% pembelajaran memakai media audiovisual; jelajah lingkungan setiap semester.',
   ] },
-  sejarah: { id: 'sejarah', title: 'Sejarah Singkat', subtitle: 'Linimasa berdasarkan naskah sekolah.', points: [
-    '30 Desember 2009: izin pendirian diterbitkan Dinas Pendidikan Kabupaten Bogor, No. 421.3/565-Disdik, atas nama Yayasan Pendidikan Islam At-Taufiq; lokasi awal Kampung Tonggoh, Desa Gunungsari, Citeureup.',
-    'Sekolah kini berlokasi di Kampung Cikatapis, Desa Pasir Angin, Megamendung, di bawah Yayasan Ittihaf Sadatil Muttaqin Al Azizi. Naskah belum mencantumkan tahun/alasan perpindahan atau nama pendiri.',
-    '8 Desember 2021: ditetapkan Akreditasi B (Baik), nilai 81 (SK BAN-SM No. 1347/BAN-SM/SK/2021).',
-    '23–24 September 2026: visitasi akreditasi dilaksanakan; hasil akreditasi terbaru masih menunggu.',
+  sejarah: { id: 'sejarah', title: 'Sejarah Singkat', subtitle: 'Perjalanan sekolah dan perkembangan terbaru.', points: [
+    'SMPS Islam Attaufiq memperoleh predikat Akreditasi B (Baik) dari Badan Akreditasi Nasional Sekolah/Madrasah (BAN-S/M) pada 2021.',
+    'Sejak 2022, kegiatan pembelajaran berlangsung di Kampung Cikatapis, Desa Pasir Angin, Kecamatan Megamendung, di bawah naungan Yayasan Ittihaf Sadatil Muttaqin Al Azizi. Lingkungan pegunungan yang sejuk dan asri mendukung suasana belajar yang nyaman dan kondusif.',
+    'Pada 23–24 September 2026, sekolah melaksanakan visitasi akreditasi oleh BAN-PDM dengan hasil Akreditasi B (Baik).',
+    'Pada Tahun Pelajaran 2026/2027, SMP Islam Attaufiq melayani 134 peserta didik dalam empat rombongan belajar.',
   ] },
   struktur: { id: 'struktur', title: 'Struktur Organisasi', subtitle: 'Susunan pengelola sekolah sesuai naskah.', points: [
     'Ketua Yayasan: Ustd. Badrudin | Ketua Komite: Ustd. Yusuf Badrudin | Kepala Sekolah: Siti Nurmilah, Lc.',
@@ -52,7 +52,7 @@ const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
   ] },
   akreditasi: { id: 'akreditasi', title: 'Akreditasi & Identitas', subtitle: 'Status dan dokumen legalitas yang tertera pada naskah.', points: [
     'Akreditasi B (Baik), nilai 81; BAN-S/M; SK No. 1347/BAN-SM/SK/2021; sertifikat PD.32.21.11284.',
-    'Ditetapkan 8 Desember 2021 di Jakarta; masa berlaku sampai 31 Desember 2026. Akreditasi terbaru 2026 masih menunggu hasil.',
+    'Ditetapkan 8 Desember 2021 di Jakarta dan berlaku sampai 31 Desember 2026. Visitasi ulang BAN-PDM pada 23–24 September 2026 memperoleh hasil Akreditasi B (Baik).',
     'NPSN 20270061 | NSS 202020203512 | Status sekolah swasta.',
   ] },
   galeri: { id: 'galeri', title: 'Galeri Sekolah', subtitle: 'Foto dokumentasi yang disertakan dalam naskah sekolah.', points: [

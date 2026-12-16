@@ -2829,15 +2829,18 @@ button {
 .org-committee strong { background: #123478; }
 .org-committee::before { position: absolute; top: 50%; right: 100%; width: 18px; border-top: 3px dotted #e64b57; content: ""; }
 .org-principal::before { position: absolute; bottom: 100%; left: 50%; height: 20px; border-left: 2px solid #273a34; content: ""; }
+.org-principal::after { position: absolute; top: 100%; left: 50%; height: 18px; border-left: 2px solid #273a34; content: ""; }
 .org-support-row { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid #273a34; }
 .org-deputy-row, .org-homeroom-row { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid #273a34; }
 .org-support-row::before { position: absolute; top: -3px; left: 4%; right: 4%; border-top: 3px dotted #e64b57; content: ""; }
-.org-deputy-row::after, .org-homeroom-row::after { position: absolute; top: -18px; left: 50%; height: 18px; border-left: 2px solid #273a34; content: ""; }
+.org-support-row::after, .org-deputy-row::after { position: absolute; top: 100%; left: 50%; height: 34px; border-left: 2px solid #273a34; content: ""; }
 .org-deputy-row .org-node::before, .org-homeroom-row .org-node::before { position: absolute; bottom: 100%; left: 50%; height: 16px; border-left: 2px solid #273a34; content: ""; }
+.org-homeroom-row::after { position: absolute; top: 100%; left: 50%; height: 18px; border-left: 2px solid #273a34; content: ""; }
 .org-admin strong { background: #16874a; }
 .org-deputy strong { background: #0b8d34; }
 .org-homeroom strong, .org-teachers strong { background: #851b1b; }
 .org-teachers { width: min(100%, 380px); }
+.org-teachers::after { position: absolute; top: 100%; left: 50%; height: 18px; border-left: 2px solid #273a34; content: ""; }
 .org-students { width: min(100%, 330px); min-height: 54px; background: #fff96b; }
 .org-students strong { margin: 0; padding: 0; width: 100%; background: transparent; color: #173c34; font-size: 0.86rem; }
 .org-support-team { width: 100%; margin-top: 8px; padding-top: 16px; border-top: 1px dashed #94b2a5; }
@@ -2862,7 +2865,7 @@ button {
   .org-row { grid-template-columns: 1fr; gap: 12px; padding-top: 0; border-top: 0; }
   .org-head-row { padding-top: 0; }
   .org-principal, .org-committee { grid-column: auto; grid-row: auto; }
-  .org-principal::before, .org-row::before, .org-deputy-row::after, .org-homeroom-row::after,
+  .org-principal::before, .org-principal::after, .org-row::before, .org-row::after, .org-teachers::after,
   .org-deputy-row .org-node::before, .org-homeroom-row .org-node::before { display: none; }
   .org-committee::before { top: auto; right: auto; bottom: 100%; left: 50%; width: 0; height: 12px; border-top: 0; border-left: 3px dotted #e64b57; }
   .org-support-row, .org-extra-row { grid-template-columns: 1fr; }
