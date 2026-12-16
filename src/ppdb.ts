@@ -20,12 +20,12 @@ export interface PpdbTabInfo {
 const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
   'beranda-ppdb': {
     id: 'beranda-ppdb',
-    title: 'Informasi PPDB Online 2027–2028',
+    title: 'Informasi PPDB 2027–2028',
     subtitle: 'Ringkasan pendaftaran peserta didik baru SMP Islam Attaufiq.',
     items: [
       'Gelombang 1 (Des 2026 – Maret 2027): Gratis 100% Biaya Lab Komputer.',
       'Gelombang 2 (April – Juni 2027): Gratis 50% Biaya Lab Komputer.',
-      'Pendaftaran dapat dilakukan secara online maupun datang langsung ke sekretariat sekolah.',
+      'Informasi pendaftaran dapat diperoleh dengan menghubungi panitia atau datang langsung ke sekretariat sekolah.',
     ],
   },
   alur: {
