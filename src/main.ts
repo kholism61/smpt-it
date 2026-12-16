@@ -60,6 +60,10 @@ function parseRegistrationForm(form: HTMLFormElement): PpdbRegistrationData {
     gelombang: String(formData.get('gelombang') ?? '').trim(),
     whatsapp: String(formData.get('whatsapp') ?? '').trim(),
     alamat: String(formData.get('alamat') ?? '').trim(),
+    nisn: String(formData.get('nisn') ?? '').trim(),
+    tempatTanggalLahir: String(formData.get('tempatTanggalLahir') ?? '').trim(),
+    jenisKelamin: String(formData.get('jenisKelamin') ?? '').trim(),
+    orangTua: String(formData.get('orangTua') ?? '').trim(),
   };
 }
 
@@ -91,9 +95,9 @@ function initPpdbModal(): void {
     event.preventDefault();
     const data = parseRegistrationForm(ppdbForm);
 
-    ppdbSuccessSummary.textContent = `Terima kasih, ${data.nama} (${data.asalSekolah}) telah terdaftar pada ${data.gelombang}. Nomor WA: ${data.whatsapp}.`;
+    ppdbSuccessSummary.textContent = `Terima kasih, ${data.nama} (${data.asalSekolah}) telah mengirim pendaftaran awal untuk ${data.gelombang}. Panitia akan menghubungi nomor ${data.whatsapp}.`;
     const waText = encodeURIComponent(
-      `Assalamu'alaikum Panitia PPDB SMP Islam Attaufiq, saya ingin mengonfirmasi pendaftaran:\nNama: ${data.nama}\nAsal Sekolah: ${data.asalSekolah}\nGelombang: ${data.gelombang}\nNo. WA: ${data.whatsapp}`
+      `Assalamu'alaikum Panitia PPDB SMP Islam Attaufiq, saya ingin mengonfirmasi pendaftaran awal:\nNama: ${data.nama}\nNISN: ${data.nisn}\nTempat/tanggal lahir: ${data.tempatTanggalLahir}\nJenis kelamin: ${data.jenisKelamin}\nNama orang tua/wali: ${data.orangTua}\nAsal Sekolah: ${data.asalSekolah}\nGelombang: ${data.gelombang}\nNo. WA: ${data.whatsapp}\nAlamat: ${data.alamat}`
     );
     waConfirmLink.href = `https://wa.me/${SCHOOL_WHATSAPP_NUMBER}?text=${waText}`;
 
@@ -193,6 +197,48 @@ function initEkskulCarousel(): void {
   });
 }
 
+/** Replace generic icon placeholders with clear monochrome outline symbols. */
+function initMonochromeIcons(): void {
+  const icons: Array<[RegExp, string]> = [
+    [/shalat dhuha/i, '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'],
+    [/tadarus|al-qur|literasi|riset|kitab|buku/i, '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8m-8 4h8"/>'],
+    [/maulid|keislaman|islam|masjid/i, '<path d="M4 20h16M6 20v-8l6-4 6 4v8M9 20v-5h6v5M12 3a4 4 0 1 0 4 5 5 5 0 0 1-4-5z"/>'],
+    [/organisasi|osis|siswa|guru|tenaga|anggota|beasiswa/i, '<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>'],
+    [/outing|berenang|kunjungan/i, '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 6V4h10v2M7 19v2m10-2v2M7 11h10m-8 0v3m6-3v3"/>'],
+    [/teknologi|komputer|digital/i, '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h10m-10 3h6"/>'],
+    [/bahasa|english|arab/i, '<path d="m4 5 7 0M7.5 3v2c0 5-2 8-5 10m2-6c1 2 3 4 5 5M13 20l4-11 4 11m-6-4h5"/>'],
+    [/festival|kompetisi|lomba|prestasi|akreditasi|penghargaan|juara/i, '<path d="M8 21h8m-4-4v4M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/>'],
+    [/pengumuman|berita/i, '<path d="M3 11V7l15-4v16L3 15v-4m0 0h5l3 9H7l-2-8m15-7a4 4 0 0 1 0 8"/>'],
+    [/kalender|agenda|jadwal|waktu|sejarah/i, '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 4h3m3 0h3m-9 3h3"/>'],
+    [/surat|dokumen|laporan|berkas|formulir|pendaftaran|ppdb/i, '<path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v6h6M9 13h6m-6 4h6"/>'],
+    [/galeri|foto|gambar|dokumentasi/i, '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>'],
+    [/kontak|telepon|hubungi/i, '<path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a15 15 0 0 1-7-7l3-2z"/>'],
+    [/visi|misi|target|tujuan/i, '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'],
+    [/profil|sekolah|identitas|fasilitas|sarana|gedung/i, '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/>'],
+    [/program|kurikulum|kelas|pendidikan/i, '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/>'],
+    [/lingkungan|alam|hijau|tanaman/i, '<path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 9-8 9-16zM4 21c3-5 7-8 12-11"/>'],
+    [/kegiatan|aktivitas|ekskul|olahraga|karate|futsal|panah|pramuka|hadrah/i, '<path d="M4 18V9m5 9V5m5 13v-7m5 7V3"/>'],
+  ];
+  document.querySelectorAll<SVGElement>('.icon-line').forEach((icon) => {
+    const context = icon.closest<HTMLElement>('button, a, .card-header, .sidebar-head-icon, .pstat-card, .ekskul-pill, .pillar-icon, .tile-icon, .quick-icon, .program-tile, .social-list li, li')?.textContent || icon.parentElement?.parentElement?.textContent || '';
+    const match = icons.find(([pattern]) => pattern.test(context));
+    if (/beranda|home/i.test(context)) icon.innerHTML = '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>';
+    else icon.innerHTML = match?.[1] ?? '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>';
+  });
+
+  const achievementIcons: Array<[RegExp, string]> = [
+    [/pramuka|garuda/i, '<path d="m12 3 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7zM8 18l-1 3 5-2 5 2-1-3"/>'],
+    [/lt\.?\s*ii|terbaik/i, '<path d="M8 21h8m-4-4v4M7 3h10v5a5 5 0 0 1-10 0zM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/>'],
+    [/futsal/i, '<circle cx="12" cy="12" r="9"/><path d="m8 7 4-2 4 2 1 5-3 4H9l-3-4zM8 7l1 5m7-5-1 5m-6 4-3-4m12 0-3 4m-6-4h6"/>'],
+    [/karate|sabuk/i, '<path d="M4 8h16l-2 4 2 4H4l2-4zM6 12h12m-6-4v8"/>'],
+  ];
+  document.querySelectorAll<HTMLElement>('.star-badge').forEach((badge) => {
+    const context = badge.parentElement?.textContent ?? '';
+    const match = achievementIcons.find(([pattern]) => pattern.test(context));
+    badge.innerHTML = `<svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">${match?.[1] ?? '<path d="m12 3 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/>'}</svg>`;
+  });
+}
+
 /** Inject a consistent mobile bottom navigation bar across all rooms. */
 function initMobileBottomNav(): void {
   const path = window.location.pathname.toLowerCase();
@@ -260,6 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearchModal();
   initModalDismissal();
   initEkskulCarousel();
+  initMonochromeIcons();
   initProfilPage();
   initPpdbPage();
   initProgramPage();

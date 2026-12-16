@@ -171,6 +171,44 @@ button {
   letter-spacing: 0.04em;
 }
 
+/* Consistent single-color outline icons used throughout the site. */
+.icon-line {
+  width: 1.08em;
+  height: 1.08em;
+  display: inline-block;
+  vertical-align: -0.16em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-link > span:first-child .icon-line,
+.sidebar-head-icon .icon-line {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.info-mini-card > span:first-child .icon-line,
+.pstat-card > span:first-child .icon-line,
+.pillar-pill-card > span:first-child .icon-line {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+.ekskul-pill-icon .icon-line {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.prestasi-trophy-art .icon-line {
+  width: 1em;
+  height: 1em;
+  color: var(--emerald-700);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -349,6 +387,7 @@ button {
   width: 62%;
   pointer-events: none;
   overflow: hidden;
+  border-radius: 0 18px 18px 0;
 }
 
 .hero-curve-svg {
@@ -1868,6 +1907,8 @@ button {
   bottom: 0;
   width: 56%;
   pointer-events: none;
+  overflow: hidden;
+  border-radius: 0 16px 16px 0;
 }
 
 .ppdb-banner-students {
@@ -1878,6 +1919,8 @@ button {
   width: auto;
   object-fit: contain;
 }
+
+/* The banner image is rendered once inside the SVG frame; avoid the extra boxed photo layer. */
 
 .ppdb-banner-content {
   position: relative;

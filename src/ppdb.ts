@@ -33,8 +33,8 @@ const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
     title: 'Alur Pendaftaran PPDB (7 Langkah)',
     subtitle: 'Ikuti tahapan berikut agar proses pendaftaran berjalan lancar.',
     items: [
-      '1. Buat Akun / Hubungi Panitia — 2. Isi Formulir Online — 3. Upload Berkas (KK, Akte, Pas Foto).',
-      '4. Pembayaran biaya pendaftaran Rp 50.000 — 5. Verifikasi berkas oleh panitia.',
+      '1. Buat akun pendaftaran dengan nomor WhatsApp aktif — 2. Isi formulir calon peserta didik.',
+      '3. Unggah fotokopi KK, Akte Kelahiran, pas foto 3×4 — 4. Bayar Rp 50.000 dan kirim bukti pembayaran.',
       '6. Pengumuman hasil seleksi (Juni 2027) — 7. Daftar Ulang di sekolah.',
     ],
   },
@@ -44,8 +44,8 @@ const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
     subtitle: 'Dokumen wajib yang perlu disiapkan oleh calon peserta didik baru.',
     items: [
       'Lulusan SD/Sederajat yang dibuktikan dengan Ijazah/SKL.',
-      'Fotocopy Kartu Keluarga (KK) dan Akte Kelahiran masing-masing 2 lembar.',
-      'Pas Foto 3×4 terbaru (latar merah/biru) serta biaya pendaftaran Rp 50.000.',
+      'Fotokopi Kartu Keluarga (KK) dan Akte Kelahiran.',
+      'Pas foto 3×4 terbaru berlatar merah/biru sebanyak 3 foto serta biaya pendaftaran Rp 50.000.',
     ],
   },
   jadwal: {
@@ -53,18 +53,18 @@ const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
     title: 'Jadwal Lengkap PPDB 2027–2028',
     subtitle: 'Catat tanggal penting setiap gelombang pendaftaran.',
     items: [
-      'Gelombang 1: Desember 2026 – Maret 2027 (Status: Aktif).',
-      'Gelombang 2: April – Juni 2027 (Status: Segera).',
-      'Pengumuman Hasil & Daftar Ulang: Juni 2027.',
+      'Gelombang 1: Desember 2026–Maret 2027 (gratis 100% biaya Lab Komputer).',
+      'Gelombang 2: April–Juni 2027 (gratis 50% biaya Lab Komputer).',
+      'Pengumuman hasil: Juni 2027. Daftar ulang: 15 Juni–7 Juli 2027. MPLS: Juli 2027.',
     ],
   },
   formulir: {
     id: 'formulir',
     title: 'Formulir Pendaftaran Online',
-    subtitle: 'Isi data calon siswa melalui modal pendaftaran atau tautan bit.ly/PPDBAttaufiq27.',
+    subtitle: 'Isi data calon peserta didik; panitia menghubungi orang tua/wali melalui WhatsApp.',
     items: [
-      'Klik tombol "Daftar Sekarang" untuk membuka formulir pendaftaran instan.',
-      'Setelah mengisi data, konfirmasi langsung ke WhatsApp Panitia (0857-7005-4232).',
+      'Formulir memuat NISN, tempat dan tanggal lahir, jenis kelamin, nama orang tua/wali, asal SD/MI, WhatsApp, dan alamat.',
+      'Berkas yang diminta: KK, Akte Kelahiran, dan pas foto 3×4. Setelah dikirim, panitia menghubungi melalui WhatsApp.',
     ],
   },
   status: {
@@ -72,7 +72,8 @@ const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
     title: 'Cek Status Pendaftaran',
     subtitle: 'Konfirmasi status berkas dan verifikasi pendaftaran calon siswa.',
     items: [
-      'Status pendaftaran diverifikasi maksimal 1×24 jam setelah berkas dan bukti pembayaran dikirim.',
+      'Status: Terdaftar (menunggu verifikasi), Menunggu pembayaran, Terverifikasi, Diterima, atau Daftar ulang selesai.',
+      'Jika status belum berubah dalam 1×24 jam, hubungi panitia.',
       'Hubungi Ibu Siti Nurmilah, Lc (0857-7005-4232) atau Bpk M. Teguh A, S.Pd. (0812-9330-2700) dengan menyebutkan nama calon siswa.',
     ],
   },
@@ -83,6 +84,7 @@ const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
     items: [
       'Biaya pendaftaran: Rp 50.000 (mendapatkan formulir dan verifikasi berkas).',
       'Promo Gelombang 1: 100% Gratis Biaya Lab Komputer | Gelombang 2: 50% Gratis Biaya Lab Komputer.',
+      'Pembayaran tunai di kantor sekolah atau transfer BCA 7370703340. Kirim bukti ke WhatsApp 0857-7005-4232.',
     ],
   },
   pengumuman: {
@@ -99,8 +101,8 @@ const PPDB_TAB_INFO: Record<PpdbTabId, PpdbTabInfo> = {
     title: 'Prosedur Daftar Ulang',
     subtitle: 'Tahap akhir bagi calon siswa yang dinyatakan diterima.',
     items: [
-      'Membawa berkas fisik asli/fotocopy (KK, Akte Kelahiran, SKL/Ijazah SD, Pas Foto 3×4).',
-      'Melakukan pengukuran seragam sekolah dan orientasi jadwal masuk siswa baru.',
+      'Daftar ulang berlangsung 15 Juni–7 Juli 2027 di sekretariat sekolah, Kp. Cikatapis RT 004/005, Desa Pasir Angin, Megamendung.',
+      'Bawa berkas asli KK, Akte Kelahiran, ijazah/SKL SD, pas foto, serta biaya yang harus dilunasi.',
     ],
   },
   faq: {

@@ -12,4 +12,8 @@ export interface PpdbRegistrationData {
   readonly gelombang: string;
   readonly whatsapp: string;
   readonly alamat: string;
+  readonly nisn: string;
+  readonly tempatTanggalLahir: string;
+  readonly jenisKelamin: string;
+  readonly orangTua: string;
 }

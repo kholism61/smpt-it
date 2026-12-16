@@ -4,22 +4,22 @@ export const SCHOOL_WHATSAPP_NUMBER = '6285770054232';
 
 export const SEARCHABLE_ITEMS: readonly SearchableItem[] = [
   {
-    label: 'Jadwal Pendaftaran Gelombang 1 & 2 (Promo Lab Komputer)',
-    target: '#jadwal-syarat',
+    label: 'PPDB 2027/2028: Gelombang 1 Desember 2026–Maret 2027, Gelombang 2 April–Juni 2027',
+    target: 'ppdb.html#jadwal-ppdb',
     tag: 'PPDB',
   },
   {
-    label: 'Syarat Pendaftaran (KK, Akte, Pass Foto 3x4, Biaya Rp 50.000)',
-    target: '#jadwal-syarat',
+    label: 'Syarat PPDB: KK, Akte Kelahiran, 3 pas foto 3×4, biaya Rp 50.000',
+    target: 'ppdb.html#jadwal-syarat',
     tag: 'PPDB',
   },
   {
-    label: 'Program Unggulan: Shalat Dhuha, Tadarus, Kitab Kuning, OSIS',
+    label: 'Kurikulum Merdeka, pembelajaran mendalam, Dhuha, Tadarus, Kitab Kuning, OSIS',
     target: '#program-unggulan',
     tag: 'Program',
   },
   {
-    label: 'Apresiasi & Pencapaian (Pramuka Garuda, Juara Futsal, Karate)',
+    label: 'Prestasi: Pramuka Garuda, Terbaik III Putri LT II, Juara III Futsal Kecamatan, Karate',
     target: '#prestasi',
     tag: 'Prestasi',
   },
@@ -29,12 +29,12 @@ export const SEARCHABLE_ITEMS: readonly SearchableItem[] = [
     tag: 'Ekskul',
   },
   {
-    label: 'Tentang SMP Islam Attaufiq & Akreditasi Baik (NPSN 20270061)',
+    label: 'Tentang SMP Islam Attaufiq, akreditasi B (Baik), NPSN 20270061',
     target: '#tentang',
     tag: 'Profil',
   },
   {
-    label: 'Kontak Panitia PPDB & Alamat Sekolah (Megamendung, Kab. Bogor)',
+    label: 'Kontak sekolah 0857-7005-4232 dan 0812-9330-2700, alamat Megamendung',
     target: '#kontak',
     tag: 'Kontak',
   },

@@ -1,125 +1,69 @@
 import type { SearchableItem } from './types.js';
 
-export type ProfilTabId =
-  | 'profil'
-  | 'visi-misi'
-  | 'sejarah'
-  | 'struktur'
-  | 'guru'
-  | 'sarana'
-  | 'kurikulum'
-  | 'akreditasi'
-  | 'galeri'
-  | 'dokumen';
-
-export interface ProfilTabDetail {
-  readonly id: ProfilTabId;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly points: readonly string[];
-}
+export type ProfilTabId = 'profil' | 'visi-misi' | 'sejarah' | 'struktur' | 'guru' | 'sarana' | 'kurikulum' | 'akreditasi' | 'galeri' | 'dokumen';
+export interface ProfilTabDetail { readonly id: ProfilTabId; readonly title: string; readonly subtitle: string; readonly points: readonly string[]; }
 
 const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
-  profil: {
-    id: 'profil',
-    title: 'Ringkasan Profil Sekolah',
-    subtitle: 'Identitas resmi dan komitmen pendidikan SMP Islam Attaufiq Kab. Bogor.',
-    points: [
-      'NPSN: 20270061 | NSS: 202020203512 | Status Akreditasi: Baik',
-      'Alamat: Kp. Cikatapis RT 004/005, Desa Pasir Angin, Kec. Megamendung, Kab. Bogor',
-      'Memadukan kurikulum nasional, pembiasaan ibadah harian, dan literasi teknologi komputer',
-    ],
-  },
-  'visi-misi': {
-    id: 'visi-misi',
-    title: 'Visi & Misi Sekolah',
-    subtitle: 'Arah pembinaan karakter Islami, prestasi akademik, dan wawasan teknologi.',
-    points: [
-      'Visi: Terwujudnya peserta didik yang beriman, berakhlakul karimah, berprestasi, berwawasan teknologi, serta peduli terhadap lingkungan.',
-      'Pembiasaan Shalat Dhuha, Tadarus Al-Qur’an, Kitab Kuning, dan Pembacaan Maulid.',
-      'Pengembangan prestasi melalui OSIS, Pramuka, Karate, Futsal, Panahan, dan Hadroh.',
-    ],
-  },
-  sejarah: {
-    id: 'sejarah',
-    title: 'Sejarah Singkat',
-    subtitle: 'Perjalanan berdirinya SMP Islam Attaufiq sebagai lembaga pendidikan Islam unggulan.',
-    points: [
-      'Didirikan untuk menjawab kebutuhan masyarakat Megamendung akan SMP Islam yang berkualitas dan terjangkau.',
-      'Terus berkembang dengan fasilitas ruang belajar nyaman, laboratorium komputer, dan kegiatan ekstrakurikuler aktif.',
-      'Dipercaya masyarakat sebagai sekolah berkarakter Islami dengan lulusan berprestasi.',
-    ],
-  },
-  struktur: {
-    id: 'struktur',
-    title: 'Struktur Organisasi',
-    subtitle: 'Kepemimpinan dan tata kelola sekolah yang profesional dan amanah.',
-    points: [
-      'Kepala Sekolah & Wakil Kepala Sekolah Bidang Kurikulum, Kesiswaan, dan Sarana Prasarana',
-      'Koordinator Keagamaan & Pembina OSIS / Ekstrakurikuler',
-      'Panitia PPDB 2027–2028: Ibu Siti Nurmilah, Lc & Bpk. M. Teguh A, S.Pd.',
-    ],
-  },
-  guru: {
-    id: 'guru',
-    title: 'Guru & Tenaga Kependidikan',
-    subtitle: 'Pendidik berdedikasi, kompeten di bidangnya, dan menjadi teladan akhlak.',
-    points: [
-      'Tenaga pengajar lulusan S1/S2 sesuai bidang studi (PAI, Matematika, IPA, Bahasa, TIK)',
-      'Pembimbing khusus Tadarus Al-Qur’an, Kitab Kuning, Bahasa Inggris & Bahasa Arab',
-      'Pelatih profesional untuk Pramuka, Karate, Futsal, Panahan, dan Hadroh',
-    ],
-  },
-  sarana: {
-    id: 'sarana',
-    title: 'Sarana & Prasarana',
-    subtitle: 'Lingkungan belajar bersih, asri, dan mendukung pembelajaran abad 21.',
-    points: [
-      'Ruang kelas nyaman dengan sirkulasi udara baik dan lingkungan hijau',
-      'Laboratorium Komputer (Gratis biaya lab 100% untuk Gelombang 1 & 50% untuk Gelombang 2)',
-      'Mushola sekolah, lapangan olahraga serbaguna, dan perpustakaan',
-    ],
-  },
-  kurikulum: {
-    id: 'kurikulum',
-    title: 'Kurikulum & Program Unggulan',
-    subtitle: 'Integrasi Kurikulum Nasional dengan penguatan keislaman dan teknologi.',
-    points: [
-      'Program Harian: Shalat Dhuha berjamaah dan Tadarus Al-Qur’an',
-      'Program Keislaman: Kitab Kuning dan Pembacaan Maulid',
-      'Program Keterampilan: Teknologi Komputer, Bahasa Inggris & Arab, Outing Class & Berenang, Festival Education',
-    ],
-  },
-  akreditasi: {
-    id: 'akreditasi',
-    title: 'Akreditasi & Legalitas',
-    subtitle: 'Terdaftar resmi di Kementerian Pendidikan Dasar dan Menengah.',
-    points: [
-      'Status Akreditasi: Baik',
-      'Nomor Pokok Sekolah Nasional (NPSN): 20270061',
-      'Nomor Statistik Sekolah (NSS): 202020203512',
-    ],
-  },
-  galeri: {
-    id: 'galeri',
-    title: 'Galeri Kegiatan Sekolah',
-    subtitle: 'Dokumentasi aktivitas belajar, ibadah, dan prestasi siswa.',
-    points: [
-      'Kegiatan Pramuka Garuda Penggalang & LT. II Pramuka',
-      'Latihan rutin Karate, Futsal, Panahan, dan Hadroh',
-      'Outing Class, Berenang, serta Festival Education tahunan',
-    ],
-  },
-  dokumen: {
-    id: 'dokumen',
-    title: 'Dokumen & Persyaratan PPDB',
-    subtitle: 'Panduan dokumen administrasi bagi calon peserta didik baru.',
-    points: [
-      'Fotocopy Kartu Keluarga (KK) dan Akte Kelahiran',
-      'Surat Keterangan Lulus / Ijazah SD/Sederajat',
-      'Pass Foto ukuran 3×4 terbaru dan bukti pendaftaran PPDB (Rp 50.000)',
-    ],
-  },
+  profil: { id: 'profil', title: 'Profil SMP Islam Attaufiq', subtitle: 'Sekolah menengah pertama swasta berbasis Islam di bawah Yayasan Ittihaf Sadatil Muttaqin Al Azizi.', points: [
+    'Berlokasi di Kampung Cikatapis, Desa Pasir Angin, Kecamatan Megamendung, Kabupaten Bogor, Jawa Barat, pada kawasan pegunungan sekitar 900 mdpl.',
+    'Pembelajaran sehari penuh pukul 07.00–14.00 WIB, Senin–Jumat, menerapkan Kurikulum Merdeka dengan pendekatan pembelajaran mendalam, pembiasaan ibadah, kitab kuning, dan literasi teknologi.',
+    'Tahun Pelajaran 2026/2027: 134 peserta didik dalam empat rombongan belajar (VII, VIII A, VIII B, IX).',
+    'Kepala sekolah: Siti Nurmilah, Lc. | NPSN 20270061 | NSS 202020203512 | Status swasta.',
+    'Telepon 0857-7005-4232 | Email smpsattaufiq@gmail.com | Koordinat -6.643043, 106.884216.',
+  ] },
+  'visi-misi': { id: 'visi-misi', title: 'Visi & Misi Sekolah', subtitle: 'Arah pembinaan iman, akhlak, prestasi, teknologi, dan kepedulian lingkungan.', points: [
+    'Visi: Terwujudnya peserta didik yang beriman, berakhlakul karimah, berprestasi, berwawasan teknologi, serta peduli terhadap lingkungan.',
+    'Misi: Menanamkan iman dan takwa; membentuk akhlak mulia dan keteladanan Rasulullah; menanamkan integritas, tanggung jawab, dan disiplin.',
+    'Mengembangkan potensi akademik melalui teknologi; meningkatkan keterampilan abad 21 lewat pembelajaran aktif, kreatif, produktif; membangun kepedulian lingkungan.',
+    'Target 2028: seluruh peserta didik mengikuti kegiatan keagamaan dan menerapkan budaya salam, sapa, senyum, sopan, santun; 75% peserta didik beragama Islam hafal Juz 30.',
+    'Target lain: tim Pramuka, Rohis, dan Futsal juara tingkat kecamatan; 50% pembelajaran memakai media audiovisual; jelajah lingkungan setiap semester.',
+  ] },
+  sejarah: { id: 'sejarah', title: 'Sejarah Singkat', subtitle: 'Linimasa berdasarkan naskah sekolah.', points: [
+    '30 Desember 2009: izin pendirian diterbitkan Dinas Pendidikan Kabupaten Bogor, No. 421.3/565-Disdik, atas nama Yayasan Pendidikan Islam At-Taufiq; lokasi awal Kampung Tonggoh, Desa Gunungsari, Citeureup.',
+    'Sekolah kini berlokasi di Kampung Cikatapis, Desa Pasir Angin, Megamendung, di bawah Yayasan Ittihaf Sadatil Muttaqin Al Azizi. Naskah belum mencantumkan tahun/alasan perpindahan atau nama pendiri.',
+    '8 Desember 2021: ditetapkan Akreditasi B (Baik), nilai 81 (SK BAN-SM No. 1347/BAN-SM/SK/2021).',
+    '23–24 September 2026: visitasi akreditasi dilaksanakan; hasil akreditasi terbaru masih menunggu.',
+  ] },
+  struktur: { id: 'struktur', title: 'Struktur Organisasi', subtitle: 'Susunan pengelola sekolah sesuai naskah.', points: [
+    'Ketua Yayasan: Ustd. Badrudin | Ketua Komite: Ustd. Yusuf Badrudin | Kepala Sekolah: Siti Nurmilah, Lc.',
+    'Wakil Kurikulum & Akademik: Iwan Kurniawan, A.Ma. | Wakil Kesiswaan & Bina Prestasi: Siti Arrisalatus Sa’diah, S.S.I. | Wakil Sarana & Prasarana: Rully Haryanto, S.Pd.',
+    'Bendahara 1: Intan Rahayu Sevtiani, S.Pd. | Bendahara 2: Raden Anisa Zahra, S.Pd. | Operator BOSP: Muhamad Teguh Alamsah, S.Pd.',
+    'Tata Usaha dan Pembina OSIS: Siti Arrisalatus Sa’diah, S.S.I. | Wali kelas VII/VIII/IX: Siti Nurhalisa, S.Pd. / Siti Arrisalatus Sa’diah, S.S.I. / Intan Rahayu Sevtiani, S.Pd.',
+    'Guru piket: Raden Anisa Zahra, S.Pd. | Pembina Pramuka: Rully Haryanto, S.Pd. dan Intan Rahayu Sevtiani, S.Pd.',
+    'Pelatih: Pramuka—Alif Ramdhan, Siti Holinda; Karate—M. Juaeni; Panahan—Muhamad Teguh Alamsah, S.Pd.; Hadrah—Siti Arrisalatus Sa’diah, S.S.I.; Futsal—Genta Buana.',
+  ] },
+  guru: { id: 'guru', title: 'Guru & Tenaga Kependidikan', subtitle: 'Nama dan bidang tugas sesuai naskah sekolah.', points: [
+    'Siti Nurmilah, Lc.—Kitab Kuning (Nuruzhalam); Iwan Kurniawan, A.Ma.—Matematika, IPA; Siti Arrisalatus Sa’diah, S.S.I.—PAI.',
+    'Muhamad Teguh Alamsah, S.Pd.—Pembiasaan, BTQ; Rully Haryanto, S.Pd.—IPS, Informatika, Lab. Komputer; Yusuf Nabhan, S.Pd.—Bahasa Indonesia.',
+    'Siti Sartika Zahra, S.Pd.—Fiqih; Intan Rahayu Sevtiani, S.Pd.—Bahasa Inggris; Raden Anisa Zahra, S.Pd.—Seni Budaya; Siti Nurhalisa, S.Pd.—PKN.',
+    'M. Juwaeni—Bahasa Sunda; M. Reza Fathir, S.Pd.—PJOK; Ustadz Yusuf Badruddin—Halaqah Tahsin Qur’an; Irfan Ajizi, M.Pd.—Sejarah Kebudayaan Islam (SKI).',
+  ] },
+  sarana: { id: 'sarana', title: 'Sarana & Prasarana', subtitle: 'Fasilitas yang disebutkan dalam naskah sekolah.', points: [
+    'Lahan 2.587 m² milik yayasan, lingkungan asri dengan pemandangan pegunungan; lokasi di pinggir jalur utama alternatif menuju Puncak.',
+    'Listrik PLN 6.600 watt dan internet Telkom Indihome; ruang belajar untuk empat rombongan belajar serta ruang rapat.',
+    'Data fasilitas yang dicantumkan: 5 ruang kelas, mushala, 1 lapangan olahraga, 1 perpustakaan/sudut baca, 3 toilet, area parkir, kantor kepala sekolah, kantor guru, dapur umum.',
+  ] },
+  kurikulum: { id: 'kurikulum', title: 'Kurikulum', subtitle: 'Kurikulum Merdeka dengan pembelajaran mendalam dan penguatan karakter.', points: [
+    'Kurikulum Merdeka untuk kelas VII–IX; pembelajaran mendalam berprinsip berkesadaran, bermakna, dan menggembirakan.',
+    'Koding dan kecerdasan artifisial diintegrasikan dalam Informatika; pendidikan perubahan iklim diintegrasikan dalam IPA dan IPS.',
+    'Program harian: Dhuha dan Dzuhur berjamaah serta tadarus. Program keislaman: kitab kuning, Maulid Diba’i/Tahlil, Pesantren Kilat, peringatan hari besar Islam.',
+    'Kokurikuler: kolaborasi lintas disiplin, Gerakan Tujuh Kebiasaan Anak Indonesia Hebat, MPLS, dan LDKS.',
+    'Asesmen diagnostik, formatif, dan sumatif (ASTS, ASAS, ASAT), remedial dan pengayaan berdasarkan KKTP. Delapan dimensi lulusan: iman dan takwa, kewargaan, nalar kritis, kreativitas, kolaborasi, kemandirian, kesehatan, komunikasi.',
+  ] },
+  akreditasi: { id: 'akreditasi', title: 'Akreditasi & Identitas', subtitle: 'Status dan dokumen legalitas yang tertera pada naskah.', points: [
+    'Akreditasi B (Baik), nilai 81; BAN-S/M; SK No. 1347/BAN-SM/SK/2021; sertifikat PD.32.21.11284.',
+    'Ditetapkan 8 Desember 2021 di Jakarta; masa berlaku sampai 31 Desember 2026. Akreditasi terbaru 2026 masih menunggu hasil.',
+    'NPSN 20270061 | NSS 202020203512 | Status sekolah swasta.',
+  ] },
+  galeri: { id: 'galeri', title: 'Galeri Sekolah', subtitle: 'Foto dokumentasi yang disertakan dalam naskah sekolah.', points: [
+    'Album lingkungan, pembiasaan harian, ekstrakurikuler, rapat, kegiatan belajar, MPLS, upacara, outing class, Isra Mi’raj, dan Pesantren Kilat.',
+    'Lihat dokumentasi pada halaman Kegiatan.',
+  ] },
+  dokumen: { id: 'dokumen', title: 'Dokumen & Persyaratan PPDB', subtitle: 'Berkas penerimaan peserta didik baru.', points: [
+    'Lulusan SD/sederajat; formulir pendaftaran; fotokopi Kartu Keluarga dan Akte Kelahiran.',
+    'Pas foto 3×4 terbaru berlatar merah/biru sebanyak 3 lembar; biaya pendaftaran Rp 50.000.',
+    'Kontak panitia: 0857-7005-4232 atau 0812-9330-2700.',
+  ] },
 };
 
 export function initProfilPage(): void {
@@ -127,54 +71,21 @@ export function initProfilPage(): void {
   const detailTitle = document.getElementById('profilDetailTitle');
   const detailSubtitle = document.getElementById('profilDetailSubtitle');
   const detailList = document.getElementById('profilDetailList');
-
-  if (!sidebarItems.length || !detailTitle || !detailSubtitle || !detailList) {
-    return;
-  }
-
+  if (!sidebarItems.length || !detailTitle || !detailSubtitle || !detailList) return;
   const selectTab = (tabId: ProfilTabId): void => {
-    const detail = PROFIL_TAB_DETAILS[tabId];
-    if (!detail) return;
-
-    sidebarItems.forEach((btn) => {
-      const isMatch = btn.dataset.profilTab === tabId;
-      btn.classList.toggle('active', isMatch);
-    });
-
-    detailTitle.textContent = detail.title;
-    detailSubtitle.textContent = detail.subtitle;
+    const detail = PROFIL_TAB_DETAILS[tabId]; if (!detail) return;
+    sidebarItems.forEach((btn) => btn.classList.toggle('active', btn.dataset.profilTab === tabId));
+    detailTitle.textContent = detail.title; detailSubtitle.textContent = detail.subtitle;
     detailList.innerHTML = detail.points.map((point) => `<li><span class="check-dot">✓</span><span>${point}</span></li>`).join('');
   };
-
-  sidebarItems.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tabId = btn.dataset.profilTab as ProfilTabId | undefined;
-      if (tabId) {
-        selectTab(tabId);
-        if (btn.classList.contains('info-mini-card')) {
-          document.getElementById('profilDetailCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-    });
-  });
-
-  // Video Profil Modal
-  const videoBtn = document.getElementById('openVideoProfilBtn');
-  const videoModal = document.getElementById('videoModal');
-  videoBtn?.addEventListener('click', () => {
-    if (videoModal) videoModal.hidden = false;
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-close-video]').forEach((el) => {
-    el.addEventListener('click', () => {
-      if (videoModal) videoModal.hidden = true;
-    });
-  });
-
-  videoModal?.addEventListener('click', (e: MouseEvent) => {
-    if (e.target === videoModal) videoModal.hidden = true;
-  });
+  sidebarItems.forEach((btn) => btn.addEventListener('click', () => {
+    const tabId = btn.dataset.profilTab as ProfilTabId | undefined; if (!tabId) return;
+    selectTab(tabId);
+    if (btn.classList.contains('info-mini-card')) document.getElementById('profilDetailCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+  document.getElementById('openVideoProfilBtn')?.addEventListener('click', () => { const modal = document.getElementById('videoModal'); if (modal) modal.hidden = false; });
+  document.querySelectorAll<HTMLElement>('[data-close-video]').forEach((el) => el.addEventListener('click', () => { const modal = document.getElementById('videoModal'); if (modal) modal.hidden = true; }));
+  document.getElementById('videoModal')?.addEventListener('click', (e: MouseEvent) => { if (e.target === e.currentTarget) (e.currentTarget as HTMLElement).hidden = true; });
 }
 
-// Keep unused import check happy if needed by other modules
 export type { SearchableItem };
