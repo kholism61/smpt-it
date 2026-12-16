@@ -828,6 +828,14 @@ button {
   height: 96px;
 }
 
+.qr-box img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 .qr-box:hover {
   transform: scale(1.03);
 }
@@ -2752,6 +2760,20 @@ button {
   color: var(--text-dark);
 }
 
+.school-photo-gallery .galeri-mini-grid {
+  margin-top: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.school-photo-gallery .galeri-mini-card img {
+  height: 145px;
+}
+
+.school-photo-gallery .galeri-mini-card span {
+  font-size: 0.78rem;
+}
+
 .stats-2026-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2781,6 +2803,9 @@ button {
   .kegiatan-strip-grid,
   .galeri-mini-grid,
   .stats-2026-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .school-photo-gallery .galeri-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .school-photo-gallery .galeri-mini-card img { height: 112px; }
 }
 
 

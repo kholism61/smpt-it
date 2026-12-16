@@ -56,8 +56,8 @@ const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
     'NPSN 20270061 | NSS 202020203512 | Status sekolah swasta.',
   ] },
   galeri: { id: 'galeri', title: 'Galeri Sekolah', subtitle: 'Foto dokumentasi yang disertakan dalam naskah sekolah.', points: [
-    'Album lingkungan, pembiasaan harian, ekstrakurikuler, rapat, kegiatan belajar, MPLS, upacara, outing class, Isra Mi’raj, dan Pesantren Kilat.',
-    'Lihat dokumentasi pada halaman Kegiatan.',
+    'Galeri di atas menampilkan gedung dan lingkungan sekolah serta pembiasaan harian: shalat berjamaah, tadarus Al-Qur’an, dan kajian keislaman.',
+    'Dokumentasi ekstrakurikuler, rapat, kegiatan belajar, MPLS, upacara, outing class, Isra Mi’raj, dan Pesantren Kilat tersedia pada halaman Kegiatan.',
   ] },
   dokumen: { id: 'dokumen', title: 'Dokumen & Persyaratan PPDB', subtitle: 'Berkas penerimaan peserta didik baru.', points: [
     'Lulusan SD/sederajat; formulir pendaftaran; fotokopi Kartu Keluarga dan Akte Kelahiran.',
