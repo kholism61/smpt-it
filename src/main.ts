@@ -200,6 +200,7 @@ function initEkskulCarousel(): void {
 /** Replace generic icon placeholders with clear monochrome outline symbols. */
 function initMonochromeIcons(): void {
   const icons: Array<[RegExp, string]> = [
+    [/sains|riset|mikroskop/i, '<path d="m9 3 6 0m-4 0v7l-5.5 8.2A1.8 1.8 0 0 0 7 21h10a1.8 1.8 0 0 0 1.5-2.8L13 10V3m-5 12h8m-6-3h4"/>'],
     [/shalat dhuha/i, '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'],
     [/tadarus|al-qur|literasi|riset|kitab|buku/i, '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8m-8 4h8"/>'],
     [/maulid|keislaman|islam|masjid/i, '<path d="M4 20h16M6 20v-8l6-4 6 4v8M9 20v-5h6v5M12 3a4 4 0 1 0 4 5 5 5 0 0 1-4-5z"/>'],

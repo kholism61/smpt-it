@@ -2351,8 +2351,8 @@ button {
 
 .unggulan-cards-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .unggulan-photo-card {
@@ -2360,8 +2360,11 @@ button {
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-soft);
-  height: 126px;
-  background: #f3f7f4;
+  height: 148px;
+  background: #f7faf8;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   transition: transform 0.15s ease;
 }
 
@@ -2373,12 +2376,20 @@ button {
 
 .unggulan-art {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 24px;
-  font-size: 2.2rem;
+  padding: 14px 10px 6px;
+  background: transparent !important;
+  color: var(--emerald-800);
+}
+
+.unggulan-art > span .icon-line {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.65;
 }
 
 .unggulan-art.bg-amber { background: linear-gradient(135deg, #fef3c7, #fde68a); }
@@ -2388,22 +2399,30 @@ button {
 .unggulan-art.bg-gold { background: linear-gradient(135deg, #fef9c3, #fde047); }
 
 .unggulan-pill {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 6px;
-  background: rgba(6, 64, 55, 0.94);
-  color: #ffffff;
-  border: 1px solid rgba(243, 204, 68, 0.45);
-  border-radius: 9px;
-  padding: 5px 6px;
-  font-size: 0.66rem;
+  position: static;
+  min-height: 3.2em;
+  margin: 0 8px 10px;
+  background: transparent;
+  color: var(--emerald-950);
+  border: 0;
+  border-radius: 0;
+  padding: 3px 5px;
+  font-size: 0.76rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  line-height: 1.15;
+  gap: 0;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.unggulan-pill > span:first-child {
+  display: none;
+}
+
+.unggulan-pill > span:last-child {
+  max-width: 100%;
 }
 
 .program-bottom-grid {
@@ -2513,6 +2532,20 @@ button {
 
   .program-kegiatan-grid .info-mini-card {
     min-height: 96px;
+  }
+
+  .unggulan-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .unggulan-photo-card {
+    height: 132px;
+  }
+
+  .unggulan-pill {
+    font-size: 0.7rem;
+    min-height: 3.3em;
   }
 }
 
