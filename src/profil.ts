@@ -28,10 +28,20 @@ const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
     'Pelatih: Pramuka—Alif Ramdhan, Siti Holinda; Karate—M. Juaeni; Panahan—Muhamad Teguh Alamsah, S.Pd.; Hadrah—Siti Arrisalatus Sa’diah, S.S.I.; Futsal—Genta Buana.',
   ] },
   guru: { id: 'guru', title: 'Guru & Tenaga Kependidikan', subtitle: 'Nama dan bidang tugas sesuai naskah sekolah.', points: [
-    'Siti Nurmilah, Lc.—Kitab Kuning (Nuruzhalam); Iwan Kurniawan, A.Ma.—Matematika, IPA; Siti Arrisalatus Sa’diah, S.S.I.—PAI.',
-    'Muhamad Teguh Alamsah, S.Pd.—Pembiasaan, BTQ; Rully Haryanto, S.Pd.—IPS, Informatika, Lab. Komputer; Yusuf Nabhan, S.Pd.—Bahasa Indonesia.',
-    'Siti Sartika Zahra, S.Pd.—Fiqih; Intan Rahayu Sevtiani, S.Pd.—Bahasa Inggris; Raden Anisa Zahra, S.Pd.—Seni Budaya; Siti Nurhalisa, S.Pd.—PKN.',
-    'M. Juwaeni—Bahasa Sunda; M. Reza Fathir, S.Pd.—PJOK; Ustadz Yusuf Badruddin—Halaqah Tahsin Qur’an; Irfan Ajizi, M.Pd.—Sejarah Kebudayaan Islam (SKI).',
+    'Siti Nurmilah, Lc. : Kitab Kuning (Nuruzhalam)',
+    'Iwan Kurniawan, A.Ma. : Matematika (MTK), IPA',
+    'Siti Arrisalatus Sa’diah, S.S.I. : PAI',
+    'Muhamad Teguh Alamsah, S.Pd. : Pembiasaan, BTQ',
+    'Rully Haryanto, S.Pd. : IPS, Informatika, Lab. Komputer',
+    'Yusuf Nabhan, S.Pd. : Bahasa Indonesia',
+    'Siti Sartika Zahra, S.Pd. : Fiqih',
+    'Intan Rahayu Sevtiani, S.Pd. : Bahasa Inggris',
+    'Raden Anisa Zahra, S.Pd. : Seni Budaya',
+    'Siti Nurhalisa, S.Pd. : PKN',
+    'M. Juwaeni : Bahasa Sunda',
+    'M. Reza Fathir, S.Pd. : PJOK',
+    'Ustadz Yusuf Badruddin : Halaqah Tahsin Qur’an',
+    'Irfan Ajizi, M.Pd. : Sejarah Kebudayaan Islam (SKI)',
   ] },
   sarana: { id: 'sarana', title: 'Sarana & Prasarana', subtitle: 'Fasilitas yang disebutkan dalam naskah sekolah.', points: [
     'Lahan 2.587 m² milik yayasan, lingkungan asri dengan pemandangan pegunungan; lokasi di pinggir jalur utama alternatif menuju Puncak.',
@@ -78,6 +88,7 @@ export function initProfilPage(): void {
       detailParagraph.hidden = !detail.paragraph;
     }
     detailList.hidden = Boolean(detail.paragraph);
+    detailList.classList.toggle('teacher-list', tabId === 'guru');
     detailList.innerHTML = detail.points.map((point) => `<li><span class="check-dot">✓</span><span>${point}</span></li>`).join('');
     if (organizationChart) organizationChart.hidden = tabId !== 'struktur';
   };
