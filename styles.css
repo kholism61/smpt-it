@@ -1293,6 +1293,16 @@ button {
   color: rgba(255, 255, 255, 0.8);
 }
 
+.social-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.social-list a > span { display: inline-flex; width: 18px; }
+
 .footer-col a:hover {
   color: var(--gold-400);
 }
@@ -1921,6 +1931,9 @@ button {
   width: 100%;
   object-fit: cover;
 }
+
+.youtube-profile-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #061f1a; }
+.youtube-profile-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 @media (max-width: 1020px) {
   .profil-layout {
