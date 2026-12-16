@@ -1,7 +1,7 @@
 import type { SearchableItem } from './types.js';
 
 export type ProfilTabId = 'profil' | 'visi-misi' | 'sejarah' | 'struktur' | 'guru' | 'sarana' | 'kurikulum' | 'akreditasi' | 'galeri' | 'dokumen';
-export interface ProfilTabDetail { readonly id: ProfilTabId; readonly title: string; readonly subtitle: string; readonly points: readonly string[]; }
+export interface ProfilTabDetail { readonly id: ProfilTabId; readonly title: string; readonly subtitle: string; readonly points: readonly string[]; readonly paragraph?: string; }
 
 const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
   profil: { id: 'profil', title: 'Profil SMP Islam Attaufiq', subtitle: 'Sekolah menengah pertama swasta berbasis Islam di bawah Yayasan Ittihaf Sadatil Muttaqin Al Azizi.', points: [
@@ -18,12 +18,7 @@ const PROFIL_TAB_DETAILS: Record<ProfilTabId, ProfilTabDetail> = {
     'Target 2028: seluruh peserta didik mengikuti kegiatan keagamaan dan menerapkan budaya salam, sapa, senyum, sopan, santun; 75% peserta didik beragama Islam hafal Juz 30.',
     'Target lain: tim Pramuka, Rohis, dan Futsal juara tingkat kecamatan; 50% pembelajaran memakai media audiovisual; jelajah lingkungan setiap semester.',
   ] },
-  sejarah: { id: 'sejarah', title: 'Sejarah Singkat', subtitle: 'Perjalanan sekolah dan perkembangan terbaru.', points: [
-    'SMPS Islam Attaufiq memperoleh predikat Akreditasi B (Baik) dari Badan Akreditasi Nasional Sekolah/Madrasah (BAN-S/M) pada 2021.',
-    'Sejak 2022, kegiatan pembelajaran berlangsung di Kampung Cikatapis, Desa Pasir Angin, Kecamatan Megamendung, di bawah naungan Yayasan Ittihaf Sadatil Muttaqin Al Azizi. Lingkungan pegunungan yang sejuk dan asri mendukung suasana belajar yang nyaman dan kondusif.',
-    'Pada 23–24 September 2026, sekolah melaksanakan visitasi akreditasi oleh BAN-PDM dengan hasil Akreditasi B (Baik).',
-    'Pada Tahun Pelajaran 2026/2027, SMP Islam Attaufiq melayani 134 peserta didik dalam empat rombongan belajar.',
-  ] },
+  sejarah: { id: 'sejarah', title: 'Sejarah Singkat', subtitle: 'Perjalanan SMP Islam Attaufiq.', points: [], paragraph: 'SMPS Islam Attaufiq memperoleh predikat akreditasi B (Baik) dari Badan Akreditasi Nasional Sekolah/Madrasah (BAN-S/M) pada tahun 2021. Sejak tahun 2022, kegiatan pembelajaran diselenggarakan di Kampung Cikatapis, Desa Pasir Angin, Kecamatan Megamendung, di bawah naungan Yayasan Ittihaf Sadatil Muttaqin Al Azizi. Berada di kawasan pegunungan yang sejuk dan asri, sekolah menghadirkan lingkungan belajar yang nyaman dan kondusif bagi peserta didik. Sebagai bagian dari upaya menjaga dan meningkatkan mutu pendidikan, pada tanggal 23–24 September 2026, SMPS Islam Attaufiq kembali melaksanakan visitasi akreditasi oleh Badan Akreditasi Nasional Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Menengah (BAN-PDM) dengan hasil akreditasi B (Baik). Hingga Tahun Pelajaran 2026/2027, sekolah melayani 134 peserta didik yang terbagi dalam empat rombongan belajar.' },
   struktur: { id: 'struktur', title: 'Struktur Organisasi', subtitle: 'Susunan pengelola sekolah sesuai naskah.', points: [
     'Ketua Yayasan: Ustd. Badrudin | Ketua Komite: Ustd. Yusuf Badrudin | Kepala Sekolah: Siti Nurmilah, Lc.',
     'Wakil Kurikulum & Akademik: Iwan Kurniawan, A.Ma. | Wakil Kesiswaan & Bina Prestasi: Siti Arrisalatus Sa’diah, S.S.I. | Wakil Sarana & Prasarana: Rully Haryanto, S.Pd.',
@@ -71,12 +66,18 @@ export function initProfilPage(): void {
   const detailTitle = document.getElementById('profilDetailTitle');
   const detailSubtitle = document.getElementById('profilDetailSubtitle');
   const detailList = document.getElementById('profilDetailList');
+  const detailParagraph = document.getElementById('profilDetailParagraph');
   const organizationChart = document.getElementById('struktur-bagan');
   if (!sidebarItems.length || !detailTitle || !detailSubtitle || !detailList) return;
   const selectTab = (tabId: ProfilTabId): void => {
     const detail = PROFIL_TAB_DETAILS[tabId]; if (!detail) return;
     sidebarItems.forEach((btn) => btn.classList.toggle('active', btn.dataset.profilTab === tabId));
     detailTitle.textContent = detail.title; detailSubtitle.textContent = detail.subtitle;
+    if (detailParagraph) {
+      detailParagraph.textContent = detail.paragraph ?? '';
+      detailParagraph.hidden = !detail.paragraph;
+    }
+    detailList.hidden = Boolean(detail.paragraph);
     detailList.innerHTML = detail.points.map((point) => `<li><span class="check-dot">✓</span><span>${point}</span></li>`).join('');
     if (organizationChart) organizationChart.hidden = tabId !== 'struktur';
   };
