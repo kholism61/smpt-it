@@ -95,8 +95,14 @@ export function initProfilPage(): void {
   sidebarItems.forEach((btn) => btn.addEventListener('click', () => {
     const tabId = btn.dataset.profilTab as ProfilTabId | undefined; if (!tabId) return;
     selectTab(tabId);
-    if (tabId === 'struktur') organizationChart?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else if (btn.classList.contains('info-mini-card')) document.getElementById('profilDetailCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const targetId: Partial<Record<ProfilTabId, string>> = {
+      profil: 'identitas',
+      'visi-misi': 'visi-misi',
+      struktur: 'struktur-bagan',
+      galeri: 'galeri-sekolah',
+    };
+    (targetId[tabId] ? document.getElementById(targetId[tabId]!) : document.getElementById('profilDetailCard'))
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   document.getElementById('openVideoProfilBtn')?.addEventListener('click', () => { const modal = document.getElementById('videoModal'); if (modal) modal.hidden = false; });
   document.querySelectorAll<HTMLElement>('[data-close-video]').forEach((el) => el.addEventListener('click', () => { const modal = document.getElementById('videoModal'); if (modal) modal.hidden = true; }));

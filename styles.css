@@ -82,6 +82,20 @@ button {
   box-shadow: 0 3px 14px rgba(4, 46, 39, 0.22);
 }
 
+[id$="DetailCard"],
+#identitas,
+#visi-misi,
+#struktur-bagan,
+#galeri-sekolah,
+#alur-ppdb,
+#syarat-ppdb,
+#jadwal-ppdb,
+#program-unggulan-list,
+#galeri-terbaru,
+#galeri-prestasi {
+  scroll-margin-top: 76px;
+}
+
 .navbar-pattern {
   position: absolute;
   inset: 0;

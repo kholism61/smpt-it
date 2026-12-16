@@ -146,6 +146,8 @@ export function initPpdbPage(): void {
       const tabId = btn.dataset.ppdbTab as PpdbTabId | undefined;
       if (!tabId) return;
       selectTab(tabId);
+      const targetId = tabId === 'alur' ? 'alur-ppdb' : tabId === 'syarat' ? 'syarat-ppdb' : tabId === 'jadwal' ? 'jadwal-ppdb' : 'ppdbDetailCard';
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (tabId === 'formulir') {
         const openBtn = document.querySelector<HTMLElement>('[data-open-ppdb]');
         openBtn?.click();
