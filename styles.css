@@ -2913,9 +2913,28 @@ button {
   .org-row { grid-template-columns: 1fr; gap: 12px; padding-top: 0; border-top: 0; }
   .org-head-row { padding-top: 0; }
   .org-principal, .org-committee { grid-column: auto; grid-row: auto; }
-  .org-principal::before, .org-principal::after, .org-row::before, .org-row::after, .org-main-stem, .org-teachers::after,
-  .org-support-row .org-node::before, .org-deputy-row .org-node::before, .org-homeroom-row .org-node::before { display: none; }
+  .org-row::before, .org-row::after { display: none; }
+  .org-row .org-node::before {
+    position: absolute;
+    z-index: 0;
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: 50%;
+    display: block;
+    width: 0;
+    height: 12px;
+    border-top: 0;
+    border-left: 2px solid #273a34;
+    content: "";
+  }
+  .org-row .org-node:first-child::before,
+  .org-support-row .org-node:first-of-type::before { height: 16px; }
+  .org-principal::before { height: 16px; }
   .org-committee::before { top: auto; right: auto; bottom: 100%; left: 50%; width: 0; height: 12px; border-top: 0; border-left: 3px dotted #e64b57; }
+  .org-main-stem { display: block; top: -16px; bottom: -16px; }
+  .org-teachers::before { position: absolute; top: auto; bottom: 100%; left: 50%; height: 16px; border-left: 2px solid #273a34; content: ""; }
+  .org-teachers::after { display: block; height: 16px; }
   .org-support-row, .org-extra-row { grid-template-columns: 1fr; }
   .org-extra:last-child { grid-column: auto; }
   .org-foundation::after { height: 16px; }
