@@ -15,7 +15,7 @@ function readField(section: string, field: string): string { const escaped = fie
 function parseArticleFile(source: string): ArticleFile | null {
   const match = source.replace(/^\uFEFF/, '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/); if (!match) return null;
   const meta = match[1]; const language = readField(meta, 'language'); if (!languages.includes(language as Language)) return null;
-  const body = match[2]; const content = body.match(/^content:\s*\r?\n([\s\S]*)$/im)?.[1]?.trim() ?? '';
+  const body = match[2]; const content = (body.match(/^content:\s*\r?\n([\s\S]*)$/im)?.[1] ?? '').split(/^## (?:id|ar|en)\s*$/im)[0].trim();
   const translation = { title: readField(body, 'title'), excerpt: readField(body, 'excerpt'), content };
   if (!readField(meta, 'slug') || !translation.title || !translation.excerpt || !content) return null;
   return { slug: readField(meta, 'slug'), language: language as Language, category: readField(meta, 'category') || 'Sekolah', published: readField(meta, 'published'), image: readField(meta, 'image'), author: readField(meta, 'author') || 'SMP Islam Attaufiq', featured: readField(meta, 'featured').toLowerCase() === 'true', translation };

@@ -3822,7 +3822,8 @@ button {
 }
 
 @media (max-width: 768px) {
-  body { min-height: 100dvh; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body { min-height: 100dvh; padding-bottom: 0; }
+  .footer { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
   .mobile-bottom-nav { padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
   .mobile-bottom-nav.mobile-article-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .mobile-bottom-nav.mobile-article-nav .mbn-item { gap: 4px; padding: 5px 2px; font-size: .7rem; }

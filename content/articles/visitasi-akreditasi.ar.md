@@ -15,13 +15,3 @@ content:
 أُجريت الزيارة في مقر المدرسة بقرية Cikatapis، وقرية Pasir Angin، ومنطقة Megamendung. ووفقاً للنتيجة التي أعلنتها المدرسة، حصلت SMP Islam Attaufiq على تقدير الاعتماد B (جيد).
 
 وكانت المدرسة قد حصلت سابقاً على اعتماد B (جيد) من BAN-S/M في عام 2021. وتُضاف هذه النتيجة إلى مسيرة المدرسة في توفير بيئة تعليمية مريحة وملائمة للطلاب.
-
-## en
-title: BAN-PDM Accreditation Visit Awards SMP Islam Attaufiq a B Rating
-excerpt: The September 23–24, 2026 visit was part of the school’s effort to maintain education quality.
-content:
-SMP Islam Attaufiq hosted an accreditation visit by Indonesia’s National Accreditation Board for Early Childhood, Basic, and Secondary Education (BAN-PDM) on September 23–24, 2026. The visit was part of the school’s commitment to maintaining and improving the quality of its education services.
-
-The visit took place at the school in Kampung Cikatapis, Desa Pasir Angin, Megamendung. According to the result shared by the school, SMP Islam Attaufiq received an accreditation rating of B (Good).
-
-The school previously received a B (Good) rating from BAN-S/M in 2021. This latest result adds to the school’s ongoing work to provide students with a comfortable and supportive learning environment.
