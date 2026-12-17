@@ -1,12 +1,13 @@
 # Artikel / Berita SMP Islam Attaufiq
 
-## Cara menambahkan artikel
+## Cara menambahkan artikel baru
 
-1. Salin `TEMPLATE.md` ke file baru, misalnya `kegiatan-literasi.md`.
-2. Isi metadata artikel dan bagian `id`, `ar`, serta `en`.
-3. Letakkan foto di `assets/galeri/`, lalu tulis nama file fotonya di `image:`.
-4. Simpan dan deploy proyek. Berkas Markdown akan menjadi kartu berita dan halaman baca otomatis.
+Setiap artikel memiliki **tiga file Markdown terpisah**, satu file untuk setiap bahasa. Gunakan slug yang sama agar berkasnya ditampilkan sebagai satu artikel dengan pilihan bahasa:
 
-`published` memakai format `YYYY-MM-DD`. `category` dipakai untuk filter menu tiga titik. `image` harus nama berkas yang ada di `assets/galeri/`.
+- `nama-artikel.id.md` untuk Bahasa Indonesia
+- `nama-artikel.en.md` untuk English
+- `nama-artikel.ar.md` untuk العربية
 
-Jangan menghapus tiga penanda bahasa `## id`, `## ar`, `## en` atau penanda `title:`, `excerpt:`, dan `content:`. Artikel tanpa satu bahasa akan disembunyikan dari pemilih bahasa tersebut.
+Salin masing-masing template (`TEMPLATE.id.md`, `TEMPLATE.en.md`, `TEMPLATE.ar.md`) ke folder ini, lalu gunakan slug yang sama pada ketiganya. Isi judul, ringkasan, dan isi artikel dalam bahasa file tersebut. Pilihan ID/EN/AR di situs akan menampilkan hanya artikel dalam bahasa yang dipilih.
+
+Letakkan foto di `assets/galeri/`, lalu isi `image:` dengan nama file gambarnya. `published` memakai format `YYYY-MM-DD`; `category` dipakai untuk filter menu tiga titik. Semua berkas dengan slug sama wajib memiliki metadata yang sama selain `language`.

@@ -1,184 +1,90 @@
-interface ArticleTranslation {
-  title: string;
-  excerpt: string;
-  content: string;
-}
-interface Article {
-  slug: string;
-  category: string;
-  published: string;
-  image: string;
-  author: string;
-  featured: boolean;
-  translations: Record<'id' | 'ar' | 'en', ArticleTranslation>;
-}
+interface ArticleTranslation { title: string; excerpt: string; content: string; }
+interface Article { slug: string; category: string; published: string; image: string; author: string; featured: boolean; translations: Partial<Record<Language, ArticleTranslation>>; }
 const articleSources = import.meta.glob<string>('../content/articles/*.md', { eager: true, query: '?raw', import: 'default' });
 const articleImages = import.meta.glob<string>('../assets/galeri/*.{jpg,jpeg,png}', { eager: true, query: '?url', import: 'default' });
 const languages = ['id', 'ar', 'en'] as const;
 type Language = typeof languages[number];
+interface ArticleFile { slug: string; language: Language; category: string; published: string; image: string; author: string; featured: boolean; translation: ArticleTranslation; }
 
-function readField(section: string, field: string): string {
-  const escaped = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return section.match(new RegExp(`^${escaped}:\\s*(.*)$`, 'im'))?.[1]?.trim().replace(/^['"]|['"]$/g, '') ?? '';
+const ui: Record<Language, Record<string, string>> = {
+  id: { hero: 'Kabar Sekolah<br>SMP Islam Attaufiq', intro: 'Informasi terbaru, kegiatan, prestasi, dan artikel edukasi dalam satu ruang baca.', readIn: 'Baca dalam', all: 'Semua', school: 'Berita Sekolah', events: 'Kegiatan', achievements: 'Prestasi', academic: 'Akademik', education: 'Artikel Edukasi', opinion: 'Opini', announcements: 'Pengumuman', latest: 'Berita Terbaru', search: 'Cari berita atau artikel...', read: 'Baca selengkapnya', empty: 'Belum ada artikel dalam bahasa ini atau cocok dengan pencarian.', educationTitle: 'Artikel Edukasi', activities: 'Kegiatan Sekolah', related: 'Artikel Terkait', categories: 'Kategori Artikel', agenda: 'Agenda Sekolah', info: 'Ikuti Kabar Sekolah', back: 'Kembali ke semua berita', share: 'Bagikan', views: 'dibaca', author: 'Ditulis oleh', prev: 'Artikel Sebelumnya', next: 'Artikel Selanjutnya', popular: 'Pilihan Artikel', more: 'Lihat semua' },
+  en: { hero: 'School News<br>SMP Islam Attaufiq', intro: 'The latest updates, activities, achievements, and educational stories in one place.', readIn: 'Read in', all: 'All', school: 'School News', events: 'Activities', achievements: 'Achievements', academic: 'Academic', education: 'Education', opinion: 'Opinion', announcements: 'Announcements', latest: 'Latest News', search: 'Search news or articles...', read: 'Read more', empty: 'No articles are available in this language or match your search.', educationTitle: 'Education Articles', activities: 'School Activities', related: 'Related Articles', categories: 'Article Categories', agenda: 'School Agenda', info: 'Follow School News', back: 'Back to all news', share: 'Share', views: 'reads', author: 'Written by', prev: 'Previous Article', next: 'Next Article', popular: 'Editor’s Picks', more: 'See all' },
+  ar: { hero: 'أخبار المدرسة<br>مدرسة SMP Islam Attaufiq', intro: 'آخر الأخبار والأنشطة والإنجازات والمقالات التعليمية في مكان واحد.', readIn: 'اقرأ باللغة', all: 'الكل', school: 'أخبار المدرسة', events: 'الأنشطة', achievements: 'الإنجازات', academic: 'أكاديمي', education: 'مقالات تعليمية', opinion: 'آراء', announcements: 'إعلانات', latest: 'أحدث الأخبار', search: 'ابحث عن خبر أو مقال...', read: 'اقرأ المزيد', empty: 'لا توجد مقالات بهذه اللغة أو تطابق البحث.', educationTitle: 'مقالات تعليمية', activities: 'أنشطة المدرسة', related: 'مقالات ذات صلة', categories: 'تصنيفات المقالات', agenda: 'جدول المدرسة', info: 'تابع أخبار المدرسة', back: 'العودة إلى جميع الأخبار', share: 'مشاركة', views: 'قراءة', author: 'بقلم', prev: 'المقال السابق', next: 'المقال التالي', popular: 'اختيارات المحرر', more: 'عرض الكل' },
+};
+function readField(section: string, field: string): string { const escaped = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return section.match(new RegExp(`^${escaped}:\\s*(.*)$`, 'im'))?.[1]?.trim().replace(/^['"]|['"]$/g, '') ?? ''; }
+function parseArticleFile(source: string): ArticleFile | null {
+  const match = source.replace(/^\uFEFF/, '').match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/); if (!match) return null;
+  const meta = match[1]; const language = readField(meta, 'language'); if (!languages.includes(language as Language)) return null;
+  const body = match[2]; const content = body.match(/^content:\s*\r?\n([\s\S]*)$/im)?.[1]?.trim() ?? '';
+  const translation = { title: readField(body, 'title'), excerpt: readField(body, 'excerpt'), content };
+  if (!readField(meta, 'slug') || !translation.title || !translation.excerpt || !content) return null;
+  return { slug: readField(meta, 'slug'), language: language as Language, category: readField(meta, 'category') || 'Sekolah', published: readField(meta, 'published'), image: readField(meta, 'image'), author: readField(meta, 'author') || 'SMP Islam Attaufiq', featured: readField(meta, 'featured').toLowerCase() === 'true', translation };
 }
-function parseArticle(source: string): Article | null {
-  source = source.replace(/^\uFEFF/, '');
-  const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n([\s\S]*)$/);
-  if (!match) return null;
-  const meta = match[1];
-  const slug = readField(meta, 'slug');
-  const translations = {} as Article['translations'];
-  for (const lang of languages) {
-    const section = match[2].match(new RegExp(`(?:^|\\n)## ${lang}\\s*\\n([\\s\\S]*?)(?=\\n## (?:id|ar|en)\\s*$|$)`, 'i'))?.[1] ?? '';
-    const content = section.match(/^content:\s*\r?\n([\s\S]*)$/im)?.[1]?.trim() ?? '';
-    const title = readField(section, 'title');
-    const excerpt = readField(section, 'excerpt');
-    if (title && excerpt && content) translations[lang] = { title, excerpt, content };
-  }
-  if (!slug || languages.some((lang) => !translations[lang])) return null;
-  return {
-    slug,
-    category: readField(meta, 'category') || 'Sekolah',
-    published: readField(meta, 'published'),
-    image: readField(meta, 'image'),
-    author: readField(meta, 'author') || 'SMP Islam Attaufiq',
-    featured: readField(meta, 'featured').toLowerCase() === 'true',
-    translations,
-  };
-}
-const articles = Object.entries(articleSources)
-  .map(([path, source]) => path.endsWith('/TEMPLATE.md') || path.endsWith('/README.md') ? null : parseArticle(source))
-  .filter((article): article is Article => article !== null)
-  .sort((a, b) => b.published.localeCompare(a.published));
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
-}
-function imageUrl(name: string): string {
-  const entry = Object.entries(articleImages).find(([path]) => path.endsWith(`/${name}`));
-  return entry?.[1] ?? '/assets/school-building.jpg';
-}
-function formatDate(date: string, lang: Language): string {
-  const locale = lang === 'id' ? 'id-ID' : lang === 'ar' ? 'ar' : 'en-US';
-  const value = new Date(`${date}T12:00:00`);
-  return Number.isNaN(value.valueOf()) ? date : new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(value);
-}
+const articleMap = new Map<string, Article>();
+Object.values(articleSources).forEach((source) => { const file = parseArticleFile(source); if (!file) return; const article = articleMap.get(file.slug) ?? { slug: file.slug, category: file.category, published: file.published, image: file.image, author: file.author, featured: file.featured, translations: {} }; article.translations[file.language] = file.translation; articleMap.set(file.slug, article); });
+const articles = [...articleMap.values()].sort((a, b) => b.published.localeCompare(a.published));
+function escapeHtml(value: string): string { return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!); }
+function imageUrl(name: string): string { return Object.entries(articleImages).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? '/assets/school-building.jpg'; }
+function formatDate(date: string, lang: Language): string { const value = new Date(`${date}T12:00:00`); return Number.isNaN(value.valueOf()) ? date : new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : lang === 'ar' ? 'ar' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }).format(value); }
 function renderMarkdown(markdown: string): string {
-  const inline = (value: string): string => escapeHtml(value)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>');
-  return markdown.trim().split(/\r?\n\s*\r?\n/).map((block) => {
-    const text = block.trim();
-    if (!text) return '';
-    if (text.startsWith('### ')) return `<h3>${inline(text.slice(4))}</h3>`;
-    if (text.startsWith('## ')) return `<h2>${inline(text.slice(3))}</h2>`;
-    if (text.startsWith('# ')) return `<h2>${inline(text.slice(2))}</h2>`;
-    if (text.startsWith('> ')) return `<blockquote>${inline(text.slice(2))}</blockquote>`;
-    const lines = text.split(/\r?\n/);
-    if (lines.every((line) => /^[-*]\s+/.test(line))) return `<ul>${lines.map((line) => `<li>${inline(line.replace(/^[-*]\s+/, ''))}</li>`).join('')}</ul>`;
-    return `<p>${inline(text).replace(/\r?\n/g, '<br>')}</p>`;
-  }).join('\n');
+  const inline = (value: string): string => escapeHtml(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  return markdown.trim().split(/\r?\n\s*\r?\n/).map((block) => { const text = block.trim(); if (text.startsWith('### ')) return `<h3>${inline(text.slice(4))}</h3>`; if (text.startsWith('## ')) return `<h2>${inline(text.slice(3))}</h2>`; if (text.startsWith('# ')) return `<h2>${inline(text.slice(2))}</h2>`; if (text.startsWith('> ')) return `<blockquote>${inline(text.slice(2))}</blockquote>`; const lines = text.split(/\r?\n/); if (lines.every((line) => /^[-*]\s+/.test(line))) return `<ul>${lines.map((line) => `<li>${inline(line.replace(/^[-*]\s+/, ''))}</li>`).join('')}</ul>`; return `<p>${inline(text).replace(/\r?\n/g, '<br>')}</p>`; }).join('\n');
 }
-function articleCard(article: Article, lang: Language, featured = false): string {
-  const copy = article.translations[lang];
-  return `<article class="news-card${featured ? ' news-card-featured' : ''}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
-    <a class="news-card-image" href="artikel.html?baca=${encodeURIComponent(article.slug)}&bahasa=${lang}" aria-label="${escapeHtml(copy.title)}"><img src="${escapeHtml(imageUrl(article.image))}" alt="${escapeHtml(copy.title)}" loading="lazy"></a>
-    <div class="news-card-body"><div class="news-card-meta"><span class="news-category">${escapeHtml(article.category)}</span><time datetime="${escapeHtml(article.published)}">${escapeHtml(formatDate(article.published, lang))}</time></div>
-      <h2><a href="artikel.html?baca=${encodeURIComponent(article.slug)}&bahasa=${lang}">${escapeHtml(copy.title)}</a></h2><p>${escapeHtml(copy.excerpt)}</p>
-      <a class="news-read-link" href="artikel.html?baca=${encodeURIComponent(article.slug)}&bahasa=${lang}">${lang === 'id' ? 'Baca selengkapnya' : lang === 'ar' ? 'اقرأ المزيد' : 'Read more'} <span aria-hidden="true">→</span></a></div>
-  </article>`;
+function articleHref(article: Article, lang: Language): string { return `artikel.html?baca=${encodeURIComponent(article.slug)}&bahasa=${lang}`; }
+function card(article: Article, lang: Language, featured = false): string {
+  const copy = article.translations[lang]; if (!copy) return '';
+  return `<article class="news-card${featured ? ' news-card-featured' : ''}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><a class="news-card-image" href="${articleHref(article, lang)}"><img src="${escapeHtml(imageUrl(article.image))}" alt="${escapeHtml(copy.title)}" loading="lazy"></a><div class="news-card-body"><div class="news-card-meta"><span class="news-category">${escapeHtml(article.category)}</span><time datetime="${escapeHtml(article.published)}">${escapeHtml(formatDate(article.published, lang))}</time></div><h3><a href="${articleHref(article, lang)}">${escapeHtml(copy.title)}</a></h3><p>${escapeHtml(copy.excerpt)}</p><a class="news-read-link" href="${articleHref(article, lang)}">${ui[lang].read} <span>→</span></a></div></article>`;
 }
 export function initArtikelPage(): void {
-  const app = document.getElementById('artikelApp');
-  if (!app) return;
-  const listView = document.getElementById('artikelListView');
-  const readerView = document.getElementById('artikelReaderView');
-  const featured = document.getElementById('artikelFeatured');
-  const grid = document.getElementById('artikelGrid');
-  const search = document.getElementById('artikelSearch') as HTMLInputElement | null;
-  const languagePicker = document.getElementById('artikelLanguages');
-  const more = document.getElementById('artikelMoreMenu');
-  const menuButton = document.getElementById('artikelMoreButton');
-  if (!listView || !readerView || !featured || !grid || !languagePicker) return;
-  const params = new URLSearchParams(location.search);
-  let lang = languages.includes(params.get('bahasa') as Language) ? params.get('bahasa') as Language : 'id';
-  let category = '';
-  const setLangUi = (): void => {
-    app.dataset.language = lang;
-    languagePicker.querySelectorAll<HTMLButtonElement>('button[data-language]').forEach((button) => {
-      const active = button.dataset.language === lang;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
+  const app = document.getElementById('artikelApp'); if (!app) return;
+  const listView = document.getElementById('artikelListView')!; const readerView = document.getElementById('artikelReaderView')!;
+  const featured = document.getElementById('artikelFeatured')!; const grid = document.getElementById('artikelGrid')!;
+  const search = document.getElementById('artikelSearch') as HTMLInputElement; const picker = document.getElementById('artikelLanguages')!;
+  const sidebar = document.getElementById('newsHomeSidebar')!; let params = new URLSearchParams(location.search);
+  let lang: Language = languages.includes(params.get('bahasa') as Language) ? params.get('bahasa') as Language : 'id'; let category = '';
+  const t = (): Record<string, string> => ui[lang];
+  const currentArticles = (): Article[] => articles.filter((a) => !!a.translations[lang]);
+  const syncLanguage = (): void => {
+    app.dataset.language = lang; app.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    picker.querySelectorAll<HTMLButtonElement>('[data-language]').forEach((b) => { const active = b.dataset.language === lang; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
+    document.getElementById('artikelHeroTitle')!.innerHTML = t().hero; document.getElementById('artikelHeroDescription')!.textContent = t().intro; document.getElementById('artikelLanguageLabel')!.textContent = t().readIn;
+    document.getElementById('latestNewsTitle')!.textContent = t().latest; document.getElementById('educationTitle')!.textContent = t().educationTitle; document.getElementById('schoolActivityTitle')!.textContent = t().activities;
+    search.placeholder = t().search;
+    document.querySelectorAll<HTMLElement>('[data-category-label]').forEach((el) => { const key = el.dataset.categoryLabel!; el.textContent = t()[key] ?? el.textContent; });
+    document.querySelectorAll<HTMLElement>('[data-category-label]').forEach((el) => { const button = el.closest('button'); if (button) button.setAttribute('aria-label', el.textContent ?? ''); });
+  };
+  const sidebarMarkup = (related: Article[] = currentArticles()): string => {
+    const picks = related.slice(0, 4); const counts = ['Semua Artikel', 'Akademik', 'Kegiatan', 'Prestasi', 'Sekolah'];
+    const catTranslation: Record<string, string> = { 'Semua Artikel': t().all, 'Akademik': t().academic, 'Kegiatan': t().events, 'Prestasi': t().achievements, 'Sekolah': t().school };
+    return `<label class="artikel-search news-sidebar-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input data-sidebar-search type="search" placeholder="${t().search}"></label><section class="news-side-card"><h2>🔥 ${t().popular}</h2>${picks.map((a) => `<a class="news-side-link" href="${articleHref(a, lang)}"><img src="${imageUrl(a.image)}" alt="" loading="lazy"><span><strong>${escapeHtml(a.translations[lang]!.title)}</strong><small>${formatDate(a.published, lang)}</small></span></a>`).join('')}</section><section class="news-side-card"><h2>▤ ${t().categories}</h2><div class="news-side-categories">${counts.map((c) => { const key = c === 'Semua Artikel' ? '' : c; const n = key ? currentArticles().filter((a) => a.category === key).length : currentArticles().length; return `<button type="button" data-article-category="${key}">${catTranslation[c]} <span>${n}</span></button>`; }).join('')}</div></section><section class="news-side-card news-agenda-card"><h2>▦ ${t().agenda}</h2><div class="news-agenda-row"><b>23–24</b><span><strong>${lang === 'id' ? 'Visitasi akreditasi' : lang === 'ar' ? 'زيارة الاعتماد' : 'Accreditation visit'}</strong><small>Sep 2026</small></span></div><div class="news-agenda-row"><b>2026/27</b><span><strong>${lang === 'id' ? 'Tahun Pelajaran' : lang === 'ar' ? 'العام الدراسي' : 'Academic year'}</strong><small>${lang === 'id' ? '134 peserta didik' : lang === 'ar' ? '١٣٤ طالباً' : '134 students'}</small></span></div></section><section class="news-subscribe-card"><span class="subscribe-mark">✉</span><h2>${t().info}</h2><p>${lang === 'id' ? 'Ikuti informasi terbaru, artikel, dan kegiatan sekolah.' : lang === 'ar' ? 'تابع آخر أخبار المدرسة ومقالاتها وأنشطتها.' : 'Keep up with school news, articles, and activities.'}</p><a href="informasi.html">${lang === 'id' ? 'Pusat Informasi' : lang === 'ar' ? 'مركز المعلومات' : 'School information'} →</a></section>`;
+  };
+  const wireSidebar = (root: HTMLElement, onSearch?: (value: string) => void): void => {
+    root.querySelector<HTMLInputElement>('[data-sidebar-search]')?.addEventListener('input', (e) => onSearch?.((e.currentTarget as HTMLInputElement).value));
+    root.querySelectorAll<HTMLButtonElement>('[data-article-category]').forEach((b) => b.addEventListener('click', () => { category = b.dataset.articleCategory ?? ''; history.pushState({}, '', `artikel.html?bahasa=${lang}`); renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
   };
   const renderList = (): void => {
-    const query = search?.value.trim().toLocaleLowerCase(lang) ?? '';
-    const matching = articles.filter((article) => {
-      const copy = article.translations[lang];
-      return (!category || article.category === category) && (!query || `${copy.title} ${copy.excerpt} ${article.category}`.toLocaleLowerCase(lang).includes(query));
-    });
-    const lead = matching.find((article) => article.featured) ?? matching[0];
-    featured.innerHTML = lead ? articleCard(lead, lang, true) : '';
-    grid.innerHTML = matching.filter((article) => article !== lead).map((article) => articleCard(article, lang)).join('');
-    grid.hidden = matching.length < 2;
-    const empty = document.getElementById('artikelEmpty');
-    if (empty) empty.hidden = matching.length > 0;
-    document.querySelectorAll<HTMLButtonElement>('[data-article-category]').forEach((button) => {
-      button.classList.toggle('active', (button.dataset.articleCategory ?? '') === category);
-    });
-    setLangUi();
+    syncLanguage(); const query = search.value.trim().toLocaleLowerCase(lang);
+    const matching = currentArticles().filter((a) => { const c = a.translations[lang]!; return (!category || a.category === category) && (!query || `${c.title} ${c.excerpt} ${a.category}`.toLocaleLowerCase(lang).includes(query)); });
+    const lead = matching.find((a) => a.featured) ?? matching[0]; featured.innerHTML = lead ? card(lead, lang, true) : ''; grid.innerHTML = matching.filter((a) => a !== lead).map((a) => card(a, lang)).join(''); grid.hidden = matching.length < 2;
+    const empty = document.getElementById('artikelEmpty')!; empty.hidden = matching.length > 0; empty.textContent = t().empty;
+    document.querySelectorAll<HTMLButtonElement>('#newsCategoryStrip [data-article-category]').forEach((b) => b.classList.toggle('active', (b.dataset.articleCategory ?? '') === category));
+    const ed = document.getElementById('educationCards')!; ed.innerHTML = currentArticles().filter((a) => ['Akademik', 'Edukasi'].includes(a.category)).slice(0, 3).map((a) => card(a, lang)).join('') || currentArticles().filter((a) => a.category !== 'Prestasi').slice(0, 3).map((a) => card(a, lang)).join('');
+    const activities = document.getElementById('activityCards')!; activities.innerHTML = currentArticles().filter((a) => ['Kegiatan', 'Prestasi'].includes(a.category)).slice(0, 3).map((a) => card(a, lang)).join('');
+    sidebar.innerHTML = sidebarMarkup(matching); wireSidebar(sidebar, (value) => { search.value = value; renderList(); });
+    document.querySelectorAll<HTMLButtonElement>('#newsCategoryStrip [data-article-category]').forEach((b) => b.onclick = () => { category = b.dataset.articleCategory ?? ''; renderList(); });
   };
-  const showArticle = (slug: string): void => {
-    const article = articles.find((entry) => entry.slug === slug);
-    if (!article) { renderList(); return; }
-    const copy = article.translations[lang];
-    listView.hidden = true;
-    readerView.hidden = false;
-    readerView.innerHTML = `<article class="news-reader" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
-      <a class="reader-back-link" href="artikel.html?bahasa=${lang}">← ${lang === 'id' ? 'Kembali ke semua berita' : lang === 'ar' ? 'العودة إلى الأخبار' : 'Back to all news'}</a>
-      <img class="news-reader-cover" src="${escapeHtml(imageUrl(article.image))}" alt="${escapeHtml(copy.title)}">
-      <div class="news-reader-content"><div class="news-card-meta"><span class="news-category">${escapeHtml(article.category)}</span><time datetime="${escapeHtml(article.published)}">${escapeHtml(formatDate(article.published, lang))}</time></div>
-      <h1>${escapeHtml(copy.title)}</h1><p class="news-reader-deck">${escapeHtml(copy.excerpt)}</p><p class="news-byline">${escapeHtml(article.author)}</p><div class="news-prose">${renderMarkdown(copy.content)}</div></div>
-      <a class="reader-back-link reader-back-bottom" href="artikel.html?bahasa=${lang}">← ${lang === 'id' ? 'Kembali ke semua berita' : lang === 'ar' ? 'العودة إلى الأخبار' : 'Back to all news'}</a></article>`;
-    readerView.querySelectorAll<HTMLAnchorElement>('.reader-back-link').forEach((link) => link.addEventListener('click', (event) => {
-      event.preventDefault(); history.pushState({}, '', link.href); readerView.hidden = true; listView.hidden = false; renderList(); window.scrollTo({ top: 0, behavior: 'smooth' });
-    }));
-    setLangUi();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const renderReader = (slug: string): void => {
+    const article = articles.find((a) => a.slug === slug); const copy = article?.translations[lang];
+    if (!article || !copy) { readerView.hidden = true; listView.hidden = false; renderList(); return; }
+    listView.hidden = true; readerView.hidden = false; syncLanguage(); const related = currentArticles().filter((a) => a.slug !== slug);
+    readerView.innerHTML = `<div class="news-reader-layout" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"><article class="news-reader"><nav class="news-breadcrumb"><a href="index.html">${lang === 'id' ? 'Beranda' : lang === 'ar' ? 'الرئيسية' : 'Home'}</a><span>›</span><a href="artikel.html?bahasa=${lang}">Artikel &amp; Berita</a><span>›</span><span>${escapeHtml(article.category)}</span></nav><div class="news-reader-content"><div class="news-card-meta"><span class="news-category">${escapeHtml(article.category)}</span></div><h1>${escapeHtml(copy.title)}</h1><p class="news-reader-deck">${escapeHtml(copy.excerpt)}</p><div class="news-reader-actions"><span>▦ ${formatDate(article.published, lang)}</span><span>◉ ${lang === 'id' ? 'Informasi sekolah' : lang === 'ar' ? 'معلومات المدرسة' : 'School update'}</span><button type="button" data-share-article>↗ ${t().share}</button><button type="button" class="save-article" aria-label="${lang === 'id' ? 'Simpan artikel' : lang === 'ar' ? 'حفظ المقال' : 'Save article'}">♧</button><button type="button" class="reader-more-button" aria-label="${lang === 'id' ? 'Salin tautan' : lang === 'ar' ? 'نسخ الرابط' : 'Copy link'}" data-copy-article>•••</button></div></div><img class="news-reader-cover" src="${imageUrl(article.image)}" alt="${escapeHtml(copy.title)}"><div class="news-reader-content"><p class="news-byline"><strong>${t().author} ${escapeHtml(article.author)}</strong></p><div class="news-prose">${renderMarkdown(copy.content)}</div><div class="news-reader-tags"><span>◆ ${lang === 'id' ? 'Topik' : lang === 'ar' ? 'الموضوع' : 'Topic'}</span><b>${escapeHtml(article.category)}</b><b>SMP Islam Attaufiq</b></div><nav class="news-article-pagination">${related[0] ? `<a href="${articleHref(related[0], lang)}"><small>← ${t().prev}</small><strong>${escapeHtml(related[0].translations[lang]!.title)}</strong></a>` : '<span></span>'}${related[1] ? `<a href="${articleHref(related[1], lang)}"><small>${t().next} →</small><strong>${escapeHtml(related[1].translations[lang]!.title)}</strong></a>` : ''}</nav><a class="reader-back-link reader-back-bottom" href="artikel.html?bahasa=${lang}">← ${t().back}</a></div></article><aside class="news-reader-sidebar">${sidebarMarkup(related)}</aside></div>`;
+    wireSidebar(readerView);
+    readerView.querySelectorAll<HTMLAnchorElement>('.reader-back-link').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.pushState({}, '', a.href); renderRoute(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    readerView.querySelector<HTMLButtonElement>('[data-share-article]')?.addEventListener('click', async () => { if (navigator.share) await navigator.share({ title: copy.title, url: location.href }); else await navigator.clipboard?.writeText(location.href); });
+    readerView.querySelector<HTMLButtonElement>('[data-copy-article]')?.addEventListener('click', async () => { await navigator.clipboard?.writeText(location.href); });
+    readerView.querySelectorAll<HTMLButtonElement>('.save-article').forEach((b) => b.onclick = () => { b.classList.toggle('saved'); b.textContent = b.classList.contains('saved') ? '♥' : '♧'; });
   };
-  const renderRoute = (): void => {
-    const current = new URLSearchParams(location.search);
-    const selected = current.get('bahasa');
-    if (languages.includes(selected as Language)) lang = selected as Language;
-    const slug = current.get('baca');
-    if (slug) showArticle(slug);
-    else { readerView.hidden = true; listView.hidden = false; renderList(); }
-  };
-  languagePicker.querySelectorAll<HTMLButtonElement>('button[data-language]').forEach((button) => button.addEventListener('click', () => {
-    const next = button.dataset.language as Language;
-    if (!languages.includes(next)) return;
-    lang = next;
-    const current = new URLSearchParams(location.search);
-    current.set('bahasa', lang);
-    history.pushState({}, '', `${location.pathname}?${current.toString()}`);
-    renderRoute();
-  }));
-  search?.addEventListener('input', renderList);
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    more?.toggleAttribute('hidden', !open);
-  });
-  more?.querySelectorAll<HTMLButtonElement>('[data-article-category]').forEach((button) => button.addEventListener('click', () => {
-    category = button.dataset.articleCategory ?? '';
-    more.toggleAttribute('hidden', true);
-    menuButton?.setAttribute('aria-expanded', 'false');
-    renderList();
-  }));
-  document.addEventListener('click', (event) => {
-    if (more && menuButton && !more.contains(event.target as Node) && !menuButton.contains(event.target as Node)) {
-      more.hidden = true; menuButton.setAttribute('aria-expanded', 'false');
-    }
-  });
-  window.addEventListener('popstate', renderRoute);
-  renderRoute();
+  function renderRoute(): void { params = new URLSearchParams(location.search); const chosen = params.get('bahasa'); if (languages.includes(chosen as Language)) lang = chosen as Language; const slug = params.get('baca'); if (slug) renderReader(slug); else { readerView.hidden = true; listView.hidden = false; renderList(); } }
+  picker.querySelectorAll<HTMLButtonElement>('[data-language]').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.language as Language; const next = new URLSearchParams(location.search); next.set('bahasa', lang); history.pushState({}, '', `${location.pathname}?${next}`); renderRoute(); }));
+  search.addEventListener('input', renderList); document.querySelectorAll<HTMLButtonElement>('#newsCategoryStrip [data-article-category]').forEach((b) => b.addEventListener('click', () => { category = b.dataset.articleCategory ?? ''; renderList(); })); window.addEventListener('popstate', renderRoute); renderRoute();
 }

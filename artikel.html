@@ -78,18 +78,6 @@
         <a href="kegiatan.html" class="nav-item" data-nav="kegiatan">Kegiatan</a>
         <a href="prestasi.html" class="nav-item" data-nav="prestasi">Prestasi</a>
 
-        <div class="nav-dropdown nav-more-dropdown">
-          <button type="button" class="nav-item nav-dropdown-trigger nav-more-trigger" aria-label="Menu lainnya" aria-expanded="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>Lainnya</span>
-          </button>
-          <div class="dropdown-menu">
-            <a href="artikel.html">Artikel &amp; Berita</a>
-            <a href="informasi.html">Pusat Informasi</a>
-            <a href="kegiatan.html">Kegiatan Sekolah</a>
-            <a href="informasi.html#unduhan">Pusat Unduhan</a>
-          </div>
-        </div>
-
         <div class="nav-dropdown">
           <button type="button" class="nav-item nav-dropdown-trigger" aria-expanded="false">
             Informasi
@@ -100,8 +88,18 @@
             <a href="kegiatan.html#galeri-terbaru">Galeri Kegiatan</a>
             <a href="index.html#kontak">Kontak Sekolah</a>
           </div>
+
         </div>
-      </nav>
+
+        <div class="nav-dropdown nav-more-dropdown">
+          <button type="button" class="nav-item nav-dropdown-trigger nav-more-trigger" aria-label="Menu lainnya" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>Lainnya</span>
+          </button>
+          <div class="dropdown-menu"><a href="artikel.html">Artikel &amp; Berita</a>
+            <a href="informasi.html#unduhan">Pusat Unduhan</a></div>
+        </div>
+
+</nav>
 
       <div class="navbar-actions">
         <button type="button" class="btn-icon-search" id="openSearchBtn" aria-label="Cari informasi PPDB">
@@ -135,11 +133,11 @@
     <section class="artikel-hero container">
       <div class="artikel-hero-copy">
         <span class="artikel-eyebrow">JURNAL SEKOLAH · SMP ISLAM ATTAUFIQ</span>
-        <h1>Artikel &amp; Berita</h1>
-        <p>Kabar sekolah, cerita kegiatan, dan informasi pendidikan dalam satu ruang baca.</p>
+        <h1 id="artikelHeroTitle">Kabar Sekolah<br>SMP Islam Attaufiq</h1>
+        <p id="artikelHeroDescription">Informasi terbaru, kegiatan, prestasi, dan artikel edukasi dalam satu ruang baca.</p>
       </div>
       <div class="artikel-language-box">
-        <span>Baca dalam</span>
+        <span id="artikelLanguageLabel">Baca dalam</span>
         <div class="artikel-language-picker" id="artikelLanguages" aria-label="Pilih bahasa">
           <button type="button" data-language="id" aria-pressed="true">ID</button>
           <button type="button" data-language="ar" aria-pressed="false">AR</button>
@@ -147,27 +145,30 @@
         </div>
       </div>
     </section>
+    <nav class="news-category-strip container" aria-label="Kategori artikel" id="newsCategoryStrip">
+      <button type="button" class="active" data-article-category="">✦ <span data-category-label="all">Semua</span></button>
+      <button type="button" data-article-category="Sekolah">▤ <span data-category-label="school">Berita Sekolah</span></button>
+      <button type="button" data-article-category="Kegiatan">▦ <span data-category-label="events">Kegiatan</span></button>
+      <button type="button" data-article-category="Prestasi">🏆 <span data-category-label="achievements">Prestasi</span></button>
+      <button type="button" data-article-category="Akademik">▱ <span data-category-label="academic">Akademik</span></button>
+      <button type="button" data-article-category="Artikel Edukasi">▣ <span data-category-label="education">Artikel Edukasi</span></button>
+      <button type="button" data-article-category="Opini">☏ <span data-category-label="opinion">Opini</span></button>
+      <button type="button" data-article-category="Pengumuman">⚑ <span data-category-label="announcements">Pengumuman</span></button>
+    </nav>
     <section class="artikel-content container" id="artikelListView">
-      <div class="artikel-section-heading">
-        <div><span class="artikel-eyebrow">KABAR TERBARU</span><h2>Temukan cerita sekolah</h2></div>
-        <div class="artikel-toolbar-actions">
-          <label class="artikel-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="artikelSearch" type="search" placeholder="Cari artikel..." aria-label="Cari artikel" /></label>
-          <div class="artikel-more-wrap">
-            <button type="button" class="artikel-more-button" id="artikelMoreButton" aria-label="Filter artikel lainnya" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-            <div class="artikel-more-menu" id="artikelMoreMenu" hidden>
-              <strong>Jelajahi topik</strong>
-              <button type="button" data-article-category="">Semua artikel</button>
-              <button type="button" data-article-category="Akademik">Akademik</button>
-              <button type="button" data-article-category="Kegiatan">Kegiatan</button>
-              <button type="button" data-article-category="Prestasi">Prestasi</button>
-              <button type="button" data-article-category="Sekolah">Sekolah</button>
-            </div>
-          </div>
+      <div class="news-home-layout">
+        <div class="news-home-main">
+          <section class="news-section">
+            <div class="artikel-section-heading"><h2 id="latestNewsTitle">Berita Terbaru</h2><label class="artikel-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="artikelSearch" type="search" placeholder="Cari berita atau artikel..." aria-label="Cari artikel" /></label></div>
+            <div id="artikelFeatured" class="artikel-featured"></div>
+            <div id="artikelGrid" class="artikel-grid"></div>
+            <div id="artikelEmpty" class="artikel-empty" hidden>Belum ada artikel untuk pencarian ini.</div>
+          </section>
+          <section class="news-section news-extra-section"><div class="artikel-section-heading"><h2 id="educationTitle">Artikel Edukasi</h2></div><div class="news-education-grid" id="educationCards"></div></section>
+          <section class="news-section news-extra-section"><div class="artikel-section-heading"><h2 id="schoolActivityTitle">Kegiatan Sekolah</h2></div><div class="news-activity-grid" id="activityCards"></div></section>
         </div>
+        <aside class="news-home-sidebar" id="newsHomeSidebar"></aside>
       </div>
-      <div id="artikelFeatured" class="artikel-featured"></div>
-      <div id="artikelGrid" class="artikel-grid"></div>
-      <div id="artikelEmpty" class="artikel-empty" hidden>Belum ada artikel untuk pencarian ini.</div>
     </section>
     <section class="container artikel-reader-shell" id="artikelReaderView" hidden></section>
     <section class="container artikel-editor-note" id="panduan-md">

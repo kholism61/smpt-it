@@ -207,7 +207,33 @@ function initMonochromeIcons(): void {
 /** Inject a consistent mobile bottom navigation bar across all rooms. */
 function initMobileBottomNav(): void {
   const path = window.location.pathname.toLowerCase();
-  const items = [
+  const items = path.includes('artikel') ? [
+    {
+      href: 'index.html', label: 'Beranda',
+      icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      match: (p: string) => p.endsWith('/') || p.endsWith('index.html'),
+    },
+    {
+      href: 'artikel.html', label: 'Artikel',
+      icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 8h6m-6 4h6"/></svg>',
+      match: (p: string) => p.includes('artikel'),
+    },
+    {
+      href: 'kegiatan.html', label: 'Kegiatan',
+      icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      match: (p: string) => p.includes('kegiatan'),
+    },
+    {
+      href: 'prestasi.html', label: 'Prestasi',
+      icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      match: (p: string) => p.includes('prestasi'),
+    },
+    {
+      href: 'informasi.html', label: 'Lainnya',
+      icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+      match: (p: string) => p.includes('informasi'),
+    },
+  ] : [
     {
       href: 'index.html',
       label: 'Beranda',
@@ -259,7 +285,7 @@ function initMobileBottomNav(): void {
   ];
 
   const nav = document.createElement('nav');
-  nav.className = 'mobile-bottom-nav';
+  nav.className = `mobile-bottom-nav${path.includes('artikel') ? ' mobile-article-nav' : ''}`;
   nav.setAttribute('aria-label', 'Navigasi Bawah Mobile');
   nav.innerHTML = items
     .map(
