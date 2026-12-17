@@ -4,6 +4,11 @@ export const SCHOOL_WHATSAPP_NUMBER = '6285770054232';
 
 export const SEARCHABLE_ITEMS: readonly SearchableItem[] = [
   {
+    label: 'Artikel dan berita sekolah: visitasi akreditasi, Pramuka, dan kegiatan siswa',
+    target: 'artikel.html',
+    tag: 'Artikel',
+  },
+  {
     label: 'PPDB 2027/2028: Gelombang 1 Desember 2026–Maret 2027, Gelombang 2 April–Juni 2027',
     target: 'ppdb.html#jadwal-ppdb',
     tag: 'PPDB',

@@ -12,6 +12,7 @@ export default defineConfig({
         kegiatan: resolve(process.cwd(), 'kegiatan.html'),
         prestasi: resolve(process.cwd(), 'prestasi.html'),
         informasi: resolve(process.cwd(), 'informasi.html'),
+        artikel: resolve(process.cwd(), 'artikel.html'),
       },
     },
   },

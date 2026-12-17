@@ -1,3 +1,4 @@
+import { initArtikelPage } from './artikel.js';
 import { SEARCHABLE_ITEMS } from './data.js';
 import { initInformasiPage } from './informasi.js';
 import { initKegiatanPage } from './kegiatan.js';
@@ -32,6 +33,10 @@ function initNavbar(): void {
       }
     });
   });
+
+  if (window.location.pathname.toLowerCase().includes('artikel')) {
+    document.querySelector('.nav-more-trigger')?.classList.add('active');
+  }
 
   document.addEventListener('click', closeAllDropdowns);
 
@@ -240,6 +245,12 @@ function initMobileBottomNav(): void {
       match: (p: string) => p.includes('prestasi'),
     },
     {
+      href: 'artikel.html',
+      label: 'Artikel',
+      icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 8h6m-6 4h6"/></svg>',
+      match: (p: string) => p.includes('artikel'),
+    },
+    {
       href: 'informasi.html',
       label: 'Informasi',
       icon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
@@ -278,5 +289,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initKegiatanPage();
   initPrestasiPage();
   initInformasiPage();
+  initArtikelPage();
   initMobileBottomNav();
 });

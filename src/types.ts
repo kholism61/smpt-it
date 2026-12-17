@@ -1,4 +1,4 @@
-export type InfoCategory = 'PPDB' | 'Program' | 'Prestasi' | 'Ekskul' | 'Profil' | 'Kontak';
+export type InfoCategory = 'PPDB' | 'Program' | 'Prestasi' | 'Ekskul' | 'Profil' | 'Kontak' | 'Artikel';
 
 export interface SearchableItem {
   readonly label: string;
