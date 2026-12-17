@@ -3849,10 +3849,17 @@ button {
 .artikel-reader-shell.container { width: 100%; max-width: none; margin: 0; padding: 0; }
 .artikel-reader-shell .news-reader { border-radius: 0; }
 .news-reader-layout { width: 100%; gap: 0; }
+.news-category-strip[hidden] { display: none; }
 @media (max-width: 780px) {
   .artikel-page { padding-top: 0; }
   .artikel-hero { min-height: 220px; border-radius: 0; }
   .artikel-content.container { padding-inline: 14px; }
   .artikel-reader-shell.container { padding: 0; }
   .news-category-strip.container { width: calc(100% - 20px); }
+}
+@media (min-width: 781px) {
+  .artikel-reader-shell.container { padding: 22px clamp(20px, 2.5vw, 48px) 40px; }
+  .news-reader-layout { grid-template-columns: minmax(0, 2fr) minmax(290px, .86fr); gap: 18px; align-items: start; }
+  .artikel-reader-shell .news-reader { overflow: hidden; border: 1px solid #dbe9e1; border-radius: 22px; box-shadow: 0 12px 30px rgba(4,46,39,.075); }
+  .news-reader-sidebar { gap: 15px; }
 }
