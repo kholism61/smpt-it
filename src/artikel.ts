@@ -73,25 +73,36 @@ export function initArtikelPage(): void {
     document.getElementById('artikelCtaContact')!.textContent = t().contactUs;
     search.placeholder = t().search; search.setAttribute('aria-label', t().search);
     const chrome = {
-      id: { nav: ['Beranda', 'Profil', 'PPDB', 'Program', 'Kegiatan', 'Prestasi', 'Informasi', 'Lainnya'], sub: [['Profil Sekolah', 'Visi & Misi', 'Akreditasi & NPSN'], ['Beranda PPDB', 'Alur Pendaftaran', 'Jadwal PPDB', 'Daftar PPDB Online'], ['Program Sekolah', 'Program Unggulan', 'Ekstrakurikuler'], ['Pusat Informasi', 'Galeri Kegiatan', 'Kontak Sekolah'], ['Artikel & Berita', 'Pusat Unduhan']], footer: ['Alamat', 'Kontak', 'Ikuti Kami'], tagline: 'Sekolah Islam Berprestasi, Berkarakter, dan Berwawasan Teknologi.', copyright: '© 2026 SMP Islam Attaufiq. All Rights Reserved.', footerLinks: ['Beranda', 'Profil', 'PPDB', 'Kebijakan Privasi', 'Syarat & Ketentuan'], searchLabel: 'Cari informasi PPDB' },
-      en: { nav: ['Home', 'Profile', 'Admissions', 'Programs', 'Activities', 'Achievements', 'Information', 'More'], sub: [['School Profile', 'Vision & Mission', 'Accreditation & NPSN'], ['Admissions Home', 'How to Apply', 'Admissions Schedule', 'Apply Online'], ['School Programs', 'Featured Programs', 'Extracurriculars'], ['Information Center', 'Activity Gallery', 'Contact the School'], ['News & Articles', 'Downloads']], footer: ['Address', 'Contact', 'Follow Us'], tagline: 'An Islamic school committed to achievement, character, and technology.', copyright: '© 2026 SMP Islam Attaufiq. All rights reserved.', footerLinks: ['Home', 'Profile', 'Admissions', 'Privacy Policy', 'Terms & Conditions'], searchLabel: 'Search school information' },
-      ar: { nav: ['الرئيسية', 'المدرسة', 'القبول', 'البرامج', 'الأنشطة', 'الإنجازات', 'المعلومات', 'المزيد'], sub: [['نبذة عن المدرسة', 'الرؤية والرسالة', 'الاعتماد ورقم المدرسة'], ['الرئيسية للقبول', 'خطوات التسجيل', 'جدول التسجيل', 'التسجيل الإلكتروني'], ['برامج المدرسة', 'البرامج المميزة', 'الأنشطة اللاصفية'], ['مركز المعلومات', 'معرض الأنشطة', 'تواصل مع المدرسة'], ['الأخبار والمقالات', 'التنزيلات']], footer: ['العنوان', 'اتصل بنا', 'تابعنا'], tagline: 'مدرسة إسلامية تهتم بالإنجاز والأخلاق والتقنية.', copyright: '© 2026 SMP Islam Attaufiq. جميع الحقوق محفوظة.', footerLinks: ['الرئيسية', 'المدرسة', 'القبول', 'سياسة الخصوصية', 'الشروط والأحكام'], searchLabel: 'ابحث في معلومات المدرسة' },
+      id: { nav: ['Beranda', 'Profil', 'PPDB', 'Program', 'Kegiatan', 'Prestasi', 'Informasi', 'Lainnya'], sub: [['Profil Sekolah', 'Visi & Misi', 'Akreditasi & NPSN'], ['Beranda PPDB', 'Alur Pendaftaran', 'Jadwal PPDB', 'Daftar PPDB Online'], ['Program Sekolah', 'Program Unggulan', 'Ekstrakurikuler'], ['Pusat Informasi', 'Galeri Kegiatan', 'Kontak Sekolah'], ['Artikel & Berita', 'Pusat Unduhan']], footer: ['Alamat', 'Kontak', 'Ikuti Kami'], tagline: 'Sekolah Islam Berprestasi, Berkarakter, dan Berwawasan Teknologi.', copyright: '© 2026 SMP Islam Attaufiq. All Rights Reserved.', footerLinks: ['Beranda', 'Profil', 'PPDB', 'Kebijakan Privasi', 'Syarat & Ketentuan'], searchLabel: 'Cari informasi PPDB', address: 'Kp. Cikatapis, RT 004/005<br />Desa Pasir Angin, Kec. Megamendung<br />Kab. Bogor', admin: 'Admin PPDB', contact: 'Bpk M. Teguh A, S.Pd.', apply: 'Daftar PPDB', moreLabel: 'Menu lainnya' },
+      en: { nav: ['Home', 'Profile', 'Admissions', 'Programs', 'Activities', 'Achievements', 'Information', 'More'], sub: [['School Profile', 'Vision & Mission', 'Accreditation & NPSN'], ['Admissions Home', 'How to Apply', 'Admissions Schedule', 'Apply Online'], ['School Programs', 'Featured Programs', 'Extracurriculars'], ['Information Center', 'Activity Gallery', 'Contact the School'], ['News & Articles', 'Downloads']], footer: ['Address', 'Contact', 'Follow Us'], tagline: 'An Islamic school committed to achievement, character, and technology.', copyright: '© 2026 SMP Islam Attaufiq. All rights reserved.', footerLinks: ['Home', 'Profile', 'Admissions', 'Privacy Policy', 'Terms & Conditions'], searchLabel: 'Search school information', address: 'Cikatapis Village, RT 004/005<br />Pasir Angin Village, Megamendung District<br />Bogor Regency', admin: 'Admissions Admin', contact: 'Mr. M. Teguh A, S.Pd.', apply: 'Apply', moreLabel: 'More menu' },
+      ar: { nav: ['الرئيسية', 'المدرسة', 'القبول', 'البرامج', 'الأنشطة', 'الإنجازات', 'المعلومات', 'المزيد'], sub: [['نبذة عن المدرسة', 'الرؤية والرسالة', 'الاعتماد ورقم المدرسة'], ['الرئيسية للقبول', 'خطوات التسجيل', 'جدول التسجيل', 'التسجيل الإلكتروني'], ['برامج المدرسة', 'البرامج المميزة', 'الأنشطة اللاصفية'], ['مركز المعلومات', 'معرض الأنشطة', 'تواصل مع المدرسة'], ['الأخبار والمقالات', 'التنزيلات']], footer: ['العنوان', 'اتصل بنا', 'تابعنا'], tagline: 'مدرسة إسلامية تهتم بالإنجاز والأخلاق والتقنية.', copyright: '© 2026 SMP Islam Attaufiq. جميع الحقوق محفوظة.', footerLinks: ['الرئيسية', 'المدرسة', 'القبول', 'سياسة الخصوصية', 'الشروط والأحكام'], searchLabel: 'ابحث في معلومات المدرسة', address: 'قرية تشيكاتابيس، RT 004/005<br />قرية باسير أنجين، ميغامندونغ<br />بوغور', admin: 'مسؤول القبول', contact: 'الأستاذ M. Teguh A، S.Pd.', apply: 'التقديم', moreLabel: 'قائمة المزيد' },
     }[lang];
     const nav = document.getElementById('navLinks');
     if (nav) {
       nav.setAttribute('aria-label', lang === 'id' ? 'Navigasi Utama' : lang === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
       const topAnchors = nav.querySelectorAll<HTMLElement>(':scope > a.nav-item');
       [topAnchors[0], topAnchors[1], topAnchors[2]].forEach((el, i) => { if (el) el.textContent = chrome.nav[[0, 4, 5][i]]; });
-      nav.querySelectorAll<HTMLButtonElement>(':scope > .nav-dropdown > .nav-dropdown-trigger').forEach((button, i) => { const text = button.firstChild; if (text?.nodeType === Node.TEXT_NODE) text.textContent = `${chrome.nav[[1, 2, 3, 6, 7][i]]} `; });
+      nav.querySelectorAll<HTMLButtonElement>(':scope > .nav-dropdown > .nav-dropdown-trigger').forEach((button, i) => {
+        if (button.classList.contains('nav-more-trigger')) {
+          button.querySelector('span')?.remove();
+          button.setAttribute('aria-label', chrome.moreLabel);
+          return;
+        }
+        const text = button.firstChild;
+        if (text?.nodeType === Node.TEXT_NODE) text.textContent = `${chrome.nav[[1, 2, 3, 6][i]]} `;
+      });
       nav.querySelectorAll<HTMLElement>(':scope > .nav-dropdown').forEach((dropdown, i) => dropdown.querySelectorAll<HTMLElement>('.dropdown-menu a, .dropdown-menu button').forEach((link, j) => { const label = chrome.sub[i]?.[j]; if (label) link.textContent = label; }));
     }
     const searchButton = document.getElementById('openSearchBtn'); if (searchButton) searchButton.setAttribute('aria-label', chrome.searchLabel);
-    const signup = document.querySelector<HTMLElement>('.btn-nav-cta span'); if (signup) signup.textContent = lang === 'id' ? 'Daftar PPDB' : lang === 'ar' ? 'التسجيل للقبول' : 'Apply for Admission';
+    const signup = document.querySelector<HTMLElement>('.btn-nav-cta span'); if (signup) signup.textContent = chrome.apply;
     const menuButton = document.getElementById('mobileMenuBtn'); if (menuButton) menuButton.setAttribute('aria-label', lang === 'id' ? 'Buka Menu' : lang === 'ar' ? 'افتح القائمة' : 'Open menu');
     const footer = document.querySelector<HTMLElement>('.footer');
     if (footer) {
       footer.querySelectorAll<HTMLElement>('.footer-col h3').forEach((heading, i) => { if (chrome.footer[i]) heading.textContent = chrome.footer[i]; });
       const tagline = footer.querySelector<HTMLElement>('.footer-tagline'); if (tagline) tagline.textContent = chrome.tagline;
+      const address = footer.querySelector<HTMLElement>('.footer-address'); if (address) address.innerHTML = chrome.address;
+      const admin = footer.querySelector<HTMLElement>('.footer-admin-label'); if (admin) admin.textContent = chrome.admin;
+      const contact = footer.querySelector<HTMLElement>('.footer-contact-label'); if (contact) contact.textContent = chrome.contact;
       const copyright = footer.querySelector<HTMLElement>('.footer-bottom > span'); if (copyright) copyright.textContent = chrome.copyright;
       footer.querySelectorAll<HTMLElement>('.footer-links a').forEach((link, i) => { if (chrome.footerLinks[i]) link.textContent = chrome.footerLinks[i]; });
     }

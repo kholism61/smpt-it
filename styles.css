@@ -360,6 +360,9 @@ button {
 .btn-nav-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex: 0 0 auto;
   gap: 6px;
   padding: 7px 14px;
   border-radius: 999px;
@@ -3552,6 +3555,12 @@ button {
   flex: 0 0 17px;
 }
 
+.nav-more-trigger {
+  justify-content: center;
+  min-width: 42px;
+  padding-inline: 10px;
+}
+
 @media (max-width: 900px) {
   .nav-links .nav-dropdown.open .dropdown-menu {
     position: static;
@@ -3778,7 +3787,8 @@ button {
 @media (max-width: 780px) {
   .artikel-hero { min-height: 220px; justify-content: flex-start; background-position: 62% center; }
   .artikel-hero::after { display: none; }
-  .news-category-strip { justify-content: flex-start; overflow-x: auto; margin-top: -12px; padding: 8px; scrollbar-width: thin; }
+  .news-category-strip { justify-content: flex-start; overflow-x: auto; margin-top: -12px; padding: 8px; scrollbar-width: none; -ms-overflow-style: none; }
+  .news-category-strip::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .news-category-strip button { min-width: max-content; flex: 0 0 auto; padding: 10px 12px; font-size: .7rem; }
   .news-category-strip button span { white-space: nowrap; }
   .news-home-layout, .news-reader-layout { gap: 13px; }
