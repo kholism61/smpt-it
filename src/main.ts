@@ -293,6 +293,17 @@ function initMobileBottomNav(): void {
         `<a href="${item.href}" class="mbn-item${item.match(path) ? ' active' : ''}"><span>${item.icon}</span><small>${item.label}</small></a>`
     )
     .join('');
+  if (path.includes('artikel')) {
+    const articleLanguage = new URLSearchParams(window.location.search).get('bahasa');
+    const bottomLabels: Record<string, string[]> = {
+      en: ['Home', 'Articles', 'Activities', 'Awards', 'More'],
+      ar: ['الرئيسية', 'مقالات', 'أنشطة', 'إنجازات', 'المزيد'],
+    };
+    bottomLabels[articleLanguage ?? '']?.forEach((label, index) => {
+      const itemLabel = nav.querySelectorAll<HTMLElement>('.mbn-item small')[index];
+      if (itemLabel) itemLabel.textContent = label;
+    });
+  }
 
   document.body.appendChild(nav);
 }
